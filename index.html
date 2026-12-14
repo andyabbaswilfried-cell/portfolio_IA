@@ -84,7 +84,12 @@
             <img src="assets/icons/raimon.svg" width="110" height="110" alt="">
             <span class="electric">À propos</span>
           </h2>
-          <img class="jersey" src="assets/images/maillot-andy-abbas.jpg" width="880" height="399" loading="lazy" alt="">
+          <picture>
+            <source type="image/webp"
+                    srcset="assets/images/maillot-andy-abbas-360.webp 360w, assets/images/maillot-andy-abbas-540.webp 540w, assets/images/maillot-andy-abbas-880.webp 880w"
+                    sizes="auto, (min-width: 62rem) min(29vw, 26rem), min(82vw, 32rem)">
+            <img class="jersey" src="assets/images/maillot-andy-abbas.jpg" width="880" height="399" loading="lazy" alt="">
+          </picture>
           <h3>Andy Abbas</h3>
           <p class="course">Bachelor 1 Informatique<br>Ynov Bordeaux</p>
           <h4>Objectif</h4>

@@ -866,3 +866,15 @@ WebP 1 500 × 750, qualité 0,79, 215 532 octets (−25,9 %), PSNR 38,24 dB. Dan
 La fiche en colonne n’affiche qu’une bande centrale du fond. Hypothèse : retirer les côtés hors champ permet de réduire les octets à hauteur et cadrage constants. Création de `terrain-mobile.webp` à partir des 600 colonnes centrales du JPEG original, 750 px de hauteur, qualité 0,82. La variable de `css/profile.css` sélectionne le panorama à partir de 62 rem.
 
 La variante pèse 90 494 octets (−58,0 % par rapport au WebP large, −68,9 % par rapport au JPEG), PSNR 39,13 dB sur le recadrage. Chrome a chargé la variante verticale après défilement à 320, 390, 768 et 991 px, puis la large à 992 et 1 440 px. Sans scripts à 390 px, la version verticale se charge aussi. Les rapports largeur/hauteur mesurés en colonne, de 0,22 à 0,66, restent inférieurs au 0,80 du fichier. Les vérifications à 320 et 390 px retrouvent le cadrage initial. Gain de poids confirmé, sans prétendre à une hausse de résolution.
+
+#### m01 — Maillot adaptatif
+
+Le JPEG unique de 880 × 399 px pesait 72 760 octets, même pour un maillot affiché sur 239 px de large. Hypothèse confirmée sur les configurations testées, un `srcset` réduit le poids tout en gardant le nom lisible. Dans `index.html`, ajout d’une source WebP avec `sizes="auto, …"`, les tailles CSS en repli et les attributs de l’image JPEG d’origine. Trois dérivés `assets/images/maillot-andy-abbas-{360,540,880}.webp` encodés à 0,85.
+
+| Largeur du fichier | Octets | Économie | PSNR Y | Fenêtres où Chrome l’a choisi |
+| --- | ---: | ---: | ---: | --- |
+| 360 px | 13 750 | 81,1 % | 40,82 dB | 320 px |
+| 540 px | 23 350 | 67,9 % | 41,53 dB | 390, 1 024 et 1 440 px |
+| 880 px | 42 420 | 41,7 % | 42,73 dB | 768 px |
+
+Vérifications dans Chrome par `currentSrc` et décodage. Nom « Andy Abbas » lisible à 320 et 390 px. À 390 px, le JPEG se décode après retrait des sources dans la copie de test et le WebP 540 est choisi sans scripts. Aucun échec sur ces sept scénarios. La densité d’écran peut modifier ce choix.
