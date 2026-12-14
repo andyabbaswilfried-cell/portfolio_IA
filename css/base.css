@@ -7,6 +7,7 @@
   --paper: #fff;
   --muted: #435776;
   --ice: #d3ecff;
+  --bolt-shape: polygon(42% 0, 100% 0, 58% 36%, 97% 36%, 0 100%, 32% 56%, 0 56%);
   --sunlight: linear-gradient(110deg, #51b9ff, #2086ed 55%, #66c5ff);
   --gold: linear-gradient(#fff056 8%, #ffdc00 51%, #ff9000 92%);
   --action-fill: linear-gradient(#2875c8, #1254ac 42%, #073879);

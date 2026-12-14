@@ -126,7 +126,7 @@
   width: 1.05em;
   height: 1.4em;
   background: linear-gradient(#ffe248, #ffbc00);
-  clip-path: polygon(42% 0, 100% 0, 58% 36%, 97% 36%, 0 100%, 32% 56%, 0 56%);
+  clip-path: var(--bolt-shape);
 }
 
 .strike:disabled span {

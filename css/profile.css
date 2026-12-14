@@ -59,7 +59,7 @@
   display: inline-block;
   flex: none;
   background: var(--gold);
-  clip-path: polygon(42% 0, 100% 0, 58% 36%, 97% 36%, 0 100%, 32% 56%, 0 56%);
+  clip-path: var(--bolt-shape);
   width: .8em;
   height: 1.18em;
 }

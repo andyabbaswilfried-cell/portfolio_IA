@@ -884,3 +884,7 @@ Vérifications dans Chrome par `currentSrc` et décodage. Nom « Andy Abbas » l
 L’expression stricte de `js/skills.js` écartait les espaces typographiques courants. Hypothèse confirmée, accepter les espaces autour de la barre oblique, au moins une espace avant le suffixe et les variations de casse rétablit les jauges attendues sans modifier la note HTML. Le format est précisé dans `README.md`.
 
 Test isolé du script avec Node, `vm` et un DOM simulé. **15/19 avant, 19/19 après**. Les quatre cas corrigés couvrent `2 / 3 PV`, des espaces insécables et fines insécables, un double espace et le suffixe en minuscules. Les bornes 0 et 3, 2 et les deux écritures de 1,5 gardent leurs pourcentages. Dix entrées invalides restent sans jauge, dont une note négative, une note au-dessus de 3, une mauvaise échelle et un suffixe manquant.
+
+### m03 · Tracé de l’éclair
+
+Deux polygones identiques risquaient de diverger. Objectif atteint, une définition `--bolt-shape` dans `css/base.css` conserve les sept points d’origine, avec deux utilisations dans `css/hero.css` et `css/profile.css`. Le nombre de définitions passe de deux à une. Chrome renvoie des `clip-path` identiques et différents de `none` pour le bouton et les puces à 320, 390, 768 et 1 440 px ainsi qu’à 390 px sans scripts, avant et après. Il s’agit d’un gain de maintenance.
