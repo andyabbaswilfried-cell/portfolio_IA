@@ -860,3 +860,9 @@ Gain confirmé de 30,1 % à 1 056 px. Chrome a décodé les quatre tailles dans 
 Le terrain JPEG de 290 770 octets était demandé même en haut de page. Hypothèse : un fond WebP et un déclenchement à proximité réduisent le poids et évitent la requête initiale. Dans `css/profile.css` et `js/skills.js`, le décor est activé à 160 px de la fenêtre par IntersectionObserver, avec accès immédiat par ancre et repli JPEG. Les navigateurs sans prise en charge du report affichent le décor normalement.
 
 WebP 1 500 × 750, qualité 0,79, 215 532 octets (−25,9 %), PSNR 38,24 dB. Dans des cadres de 390, 768, 1 024 et 1 440 px de large et 750 px de haut, aucune requête terrain avant défilement, puis fond WebP chargé et décodé sur la fiche. Accès direct à `#a-propos` vérifié visuellement. Dans un cadre à 390 px avec scripts interdits, le fond était déjà disponible. Hypothèse confirmée pour ces fenêtres. Une fenêtre assez haute pour voir la fiche déclenchera le chargement immédiatement.
+
+### M03 · Terrain mobile
+
+La fiche en colonne n’affiche qu’une bande centrale du fond. Hypothèse : retirer les côtés hors champ permet de réduire les octets à hauteur et cadrage constants. Création de `terrain-mobile.webp` à partir des 600 colonnes centrales du JPEG original, 750 px de hauteur, qualité 0,82. La variable de `css/profile.css` sélectionne le panorama à partir de 62 rem.
+
+La variante pèse 90 494 octets (−58,0 % par rapport au WebP large, −68,9 % par rapport au JPEG), PSNR 39,13 dB sur le recadrage. Chrome a chargé la variante verticale après défilement à 320, 390, 768 et 991 px, puis la large à 992 et 1 440 px. Sans scripts à 390 px, la version verticale se charge aussi. Les rapports largeur/hauteur mesurés en colonne, de 0,22 à 0,66, restent inférieurs au 0,80 du fichier. Les vérifications à 320 et 390 px retrouvent le cadrage initial. Gain de poids confirmé, sans prétendre à une hausse de résolution.

@@ -1,6 +1,7 @@
 /* Fiche de Raimon. Les découpes restent sur les éléments décoratifs. */
 .club {
-  --terrain: url("../assets/images/terrain-raimon.webp");
+  /* En colonne, seule la partie centrale du terrain est visible. */
+  --terrain: url("../assets/images/terrain-mobile.webp");
   background: var(--sky) url("../assets/images/terrain-raimon.jpg") center / cover;
   background-image: image-set(var(--terrain) type("image/webp"), url("../assets/images/terrain-raimon.jpg") type("image/jpeg"));
   padding-block: clamp(4rem, 7vw, 7rem) 2rem;
@@ -214,6 +215,7 @@
 }
 
 @media (min-width: 62rem) {
+  .club { --terrain: url("../assets/images/terrain-raimon.webp"); }
   .club .container {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3.35fr);
     column-gap: 3vw;
