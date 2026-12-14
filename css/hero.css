@@ -1,0 +1,176 @@
+/* Le décor reste indépendant du texte et des éléments interactifs. */
+.pitch {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: 51.6vw;
+  min-height: clamp(42vw, 100svh - 13vw, 51.6vw);
+  background: #64bfff;
+}
+
+.team {
+  position: absolute;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 17%;
+}
+
+.intro {
+  padding: 3vw 0 3vw 3.4vw;
+  width: fit-content;
+}
+
+.intro h1 { font-size: inherit; }
+
+.player, .electric, .strike, .project h3 {
+  font: italic 900 1em/1 var(--display-font);
+}
+
+.player {
+  display: block;
+  width: fit-content;
+  color: var(--paper);
+  background: linear-gradient(110deg, var(--navy), var(--blue));
+  font-size: clamp(1.25rem, 2.25vw, 3rem);
+  padding: .3em 1.4em .35em .8em;
+  border-left: .23em solid var(--yellow);
+  clip-path: polygon(0 0,100% 0,90% 100%,0 100%);
+  transform: skew(-9deg) rotate(-3deg);
+  margin: 0 0 .65em .5em;
+}
+
+.electric {
+  display: inline-block;
+  position: relative;
+  color: var(--yellow);
+  letter-spacing: -.065em;
+  -webkit-text-stroke: .055em var(--navy);
+  paint-order: stroke fill;
+  filter: drop-shadow(.03em .05em #051841) drop-shadow(-.03em -.02em #082766)
+          drop-shadow(.03em .02em var(--navy)) drop-shadow(-.025em -.025em #bbebff);
+}
+
+@supports (background-clip: text) {
+  .electric {
+    background: var(--gold) 0 .045em / 100% 1em;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.headline {
+  font-size: clamp(3.5rem, 6.85vw, 9rem);
+  transform: rotate(-5deg) scaleX(.9);
+  transform-origin: left bottom;
+  margin: .13em 0 .6em -.15em;
+}
+
+.electric::after {
+  content: "";
+  position: absolute;
+  width: 67%;
+  left: 15%;
+  bottom: -.3em;
+  height: .37em;
+  background: linear-gradient(#ff9900, #ffdb00 65%);
+  clip-path: polygon(0 76%,58% 0,55% 40%,100% 25%,40% 100%,45% 51%);
+}
+
+.wordmark .electric::after { width: 66%; left: 45%; bottom: -.24em; }
+
+.actions {
+  display: grid;
+  gap: 1.15vw;
+  width: min(29vw, 39rem);
+}
+
+.strike {
+  --cut: polygon(9% 0,96% 0,100% 26%,91% 100%,4% 100%,0 74%);
+  position: relative;
+  display: block;
+  padding: .17em;
+  font-size: clamp(1.25rem, 2.3vw, 3rem);
+  border: none;
+  background: transparent;
+  color: var(--paper);
+  text-decoration: none;
+  filter: drop-shadow(0 .12em #073984);
+}
+
+.strike::before, .strike span { clip-path: var(--cut); }
+.strike::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, #6fc1ff, white, #7bccff);
+}
+
+.strike span {
+  display: flex;
+  gap: .45em;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: max(44px, 2.15em);
+  background: var(--action-fill);
+  letter-spacing: -.04em;
+}
+
+.strike span::before {
+  content: "";
+  width: 1.05em;
+  height: 1.4em;
+  background: linear-gradient(#ffe248, #ffbc00);
+  clip-path: polygon(42% 0, 100% 0, 58% 36%, 97% 36%, 0 100%, 32% 56%, 0 56%);
+}
+
+.strike:disabled span {
+  gap: .32em;
+  background: var(--inactive-fill);
+}
+.strike small {
+  font: 700 max(.75rem, .43em)/1.5 "Segoe UI", system-ui, sans-serif;
+  padding: 0 .4em;
+  color: var(--navy);
+  background: var(--ice);
+  border-radius: .25em;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 56rem) {
+  .pitch {
+    display: block;
+    min-height: auto;
+    background: linear-gradient(155deg, #52b9ff 48%, #2177d4 90%);
+  }
+  .team {
+    position: static;
+    display: block;
+    height: min(74vw, 25rem);
+    object-position: right 35%;
+    border-bottom: 4px solid white;
+  }
+  .intro {
+    padding: 0 0 2rem;
+    margin: -1.35rem auto 0;
+    position: relative;
+    text-align: center;
+  }
+  .player { font-size: clamp(1.25rem, 5vw, 1.65rem); margin: 0 auto .9em; }
+  .headline {
+    transform-origin: center;
+    font-size: clamp(1.8rem, 12.5vw, 4.5rem);
+    margin: 0 0 .85em;
+  }
+  .actions { width: min(84vw, 22rem); gap: .85rem; margin-inline: auto; }
+  .strike { font-size: clamp(1.2rem, 6.2vw, 1.65rem); }
+}
+
+@media print, (forced-colors: active) {
+  .electric { color: CanvasText; -webkit-text-stroke: 0; filter: none; }
+  .strike { border: 2px solid; }
+}

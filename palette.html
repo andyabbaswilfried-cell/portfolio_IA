@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio étudiant · Aperçu graphique de Raimon</title>
+  <link rel="icon" href="assets/icons/ecusson.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/preview.css">
+  <script src="js/palette.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#apercu">Aller au contenu</a>
+  <header class="masthead">
+    <div class="container bar">
+      <a class="brand" href="index.html" aria-label="Portfolio, retour à l’accueil">
+        <img src="assets/icons/ecusson.svg" width="64" height="70" alt="">
+        Portfolio
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="#apercu">Aperçu</a>
+        <a href="#palette">Couleurs</a>
+        <a href="docs/prompts.md" download>
+          Journal<span> des prompts</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+          </svg>
+          <span class="sr-only"> (télécharger le fichier Markdown)</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main id="apercu">
+    <div class="hero">
+      <div class="container">
+        <h1 class="display">Étudiant en<br> informatique</h1>
+        <a class="action" href="docs/maquettes/accueil-raimon.png">
+          <span>Voir la maquette</span>
+        </a>
+      </div>
+    </div>
+    <section class="container palette" id="palette" aria-labelledby="titre-palette">
+      <h2 id="titre-palette">Les couleurs de Raimon</h2>
+      <ul class="swatches">
+        <li style="--color: var(--blue)">Bleu Raimon</li>
+        <li style="--color: var(--yellow)">Jaune éclair</li>
+        <li style="--color: var(--orange)">Orange feu</li>
+        <li style="--color: var(--sky)">Bleu ciel</li>
+        <li style="--color: var(--navy)">Bleu nuit</li>
+      </ul>
+      <p class="feedback" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

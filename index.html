@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andy Abbas · Étudiant en informatique</title>
+  <meta name="description" content="Le portfolio d’Andy Abbas, étudiant en informatique. Découvrez ses projets et la création de son portfolio inspiré d’Inazuma Eleven.">
+  <link rel="icon" href="assets/icons/raimon.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script src="js/navigation.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="team-header" id="accueil">
+    <a class="wordmark" href="#accueil" aria-label="Portfolio, accueil">
+      <img src="assets/icons/raimon.svg" alt="" width="110" height="110">
+      <span class="electric">Portfolio</span>
+    </a>
+    <button class="toggle" type="button" aria-controls="navigation" aria-expanded="false">
+      <span class="sr-only">Menu principal</span>
+      <span class="hamburger" aria-hidden="true"></span>
+    </button>
+    <nav id="navigation" aria-label="Navigation principale">
+      <a href="#projets">Projets</a>
+      <a href="#a-propos">À propos</a>
+      <span class="upcoming">CV <small>À venir</small></span>
+      <span class="upcoming">Avis <small>À venir</small></span>
+      <span class="upcoming">Contact <small>À venir</small></span>
+    </nav>
+    <span class="sun" aria-hidden="true"></span>
+  </header>
+  <main id="contenu">
+    <section class="pitch" aria-labelledby="identite">
+      <img class="team" src="assets/images/club-raimon.jpg" width="1746" height="901"
+           srcset="assets/images/club-raimon-800.jpg 800w, assets/images/club-raimon-1056.jpg 1056w, assets/images/club-raimon-1280.jpg 1280w, assets/images/club-raimon.jpg 1746w"
+           sizes="(max-width: 34rem) 144vw, (max-width: 48rem) 49rem, 100vw"
+           fetchpriority="high" alt="Axel, Mark et Jude devant le collège Raimon.">
+      <div class="intro">
+        <h1 id="identite">
+          <span class="player">Andy Abbas</span>
+          <span class="headline electric">Étudiant en<br> informatique</span>
+        </h1>
+        <div class="actions">
+          <a class="strike" href="#projets"><span>Voir mes projets</span></a>
+          <button class="strike" type="button" disabled>
+            <span>Me contacter <small>À venir</small></span>
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="projets" aria-labelledby="titre-projets">
+      <h2 class="banner" id="titre-projets">
+        <span class="ribbon"><span class="electric">Projets</span></span>
+      </h2>
+      <article class="project container">
+        <img src="assets/images/frappe-raimon.jpg" srcset="assets/images/frappe-raimon-768.jpg 768w, assets/images/frappe-raimon.jpg 2061w"
+             sizes="(max-width: 56rem) 88vw, (max-width: 90rem) 34vw, 30rem"
+             width="2061" height="763" loading="lazy" alt="">
+        <div>
+          <h3>Portfolio Inazuma Eleven</h3>
+          <p>Mon défi étudiant consiste à créer ce portfolio uniquement avec des prompts. Le journal retrace les essais graphiques, les choix techniques et les corrections apportées après les tests.</p>
+          <div class="resources">
+            <a href="palette.html">Explorer la palette</a>
+            <a href="docs/prompts.md" download>Télécharger le journal (.md)</a>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section id="a-propos" class="about" aria-labelledby="titre-profil">
+      <div class="container">
+        <h2 id="titre-profil">À propos</h2>
+        <p>Je m’appelle Andy Abbas et je suis étudiant en informatique. Je partage ici mes projets et ma progression dans un univers inspiré d’Inazuma Eleven.</p>
+        <a href="#accueil">Retour en haut ↑</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
