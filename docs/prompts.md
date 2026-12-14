@@ -542,3 +542,27 @@ Commit des compétences · `ad85c19` — `feat: add gamified technical skills`
 Mise à jour de `README.md` et de `docs/prompts.md`. Le README décrit la mise à jour des notes et les contrôles manuels. La vérification locale des deux pages, des feuilles de style et des deux fichiers Markdown a trouvé 64 références de fichiers ou d’ancres, toutes résolues. Les deux prompts d’intégration et les deux prompts ImageGen sont présents intégralement dans le journal.
 
 Le commit de documentation contient son propre historique. Pour retrouver son identifiant, utiliser `git log -1 --format=%h --grep="^docs: update prompt engineering journal$" -- docs/prompts.md`. Aucun push.
+
+## 14 décembre 2026 · P03.3 — Personnalisation du maillot et des compétences
+
+### Prompt correctif intégral
+
+> je suis pas fan des techniques mets des pvv à lla place et sur le maillot metandy Andy Abbas à l'arrière pas besoin d'éclair
+
+### Maillot
+
+Retouche ciblée par référence visuelle avec ImageGen intégré. [Image de départ](../assets/images/maillot-raimon.jpg) et [maillot personnalisé](../assets/images/maillot-andy-abbas.jpg) utilisé dans `index.html`.
+
+> Retouche locale précise de l’image fournie, illustration de maillot de football en cel shading, ratio panoramique 2,2:1. Enlève entièrement le grand éclair bleu au dos du maillot jaune. Remplace-le par un unique flocage de joueur centré en travers du haut du dos, juste sous le col, en lettres épaisses, sportives et condensées bleu marine foncé, légèrement arquées. Texte exact lisible sur UNE SEULE LIGNE : « Andy Abbas » avec ces majuscules et minuscules, sans guillemets. Il doit être assez grand pour être lu en vignette et tenir entièrement sur la partie jaune entre les coutures. Sous le nom, garder le tissu jaune uni avec ses plis naturels. Aucun autre texte, aucun logo, aucun numéro ni éclair. Préserve rigoureusement le cadrage du dos, le maillot jaune et bleu, les manches, les ombres, le col, le ciel bleu et les nuages blancs. Aucune personne.
+
+Le nouveau maillot mesure 880 × 399 px et pèse 72 760 octets. Vérification visuelle dans Chrome et contrôles du chargement, des dimensions et des débordements à 320, 390 et 1 440 px réussis. L’illustration d’origine reste disponible pour le journal.
+
+Commit du maillot · `7716059` — `feat: personalize the player jersey with Andy Abbas`
+
+### Compétences et points de vie
+
+Interprétation de « pvv » retenue pour cette version : points de vie (PV). Dans `index.html`, les noms de techniques disparaissent au profit des technologies et des notes sur trois. Les explications restent accessibles dans les volets. `js/skills.js` lit la note et calcule le remplissage sans arrondir. `css/profile.css` présente trois segments et le cœur de `assets/icons/coeur.svg`. Les anciens médaillons ne sont plus chargés.
+
+**Contrôles dans Chrome.** Les 15 largeurs de la phase 3.2 ont été retestées. Aucun chevauchement entre nom et note ni débordement horizontal constaté. Le remplissage correspond à HTML 3/3, CSS 2/3, JavaScript 2/3 et Python 1,5/3. Les quatre volets passent les contrôles d’ouverture et de fermeture. Tab, Entrée puis Espace ont également été vérifiés sur HTML. À 390 px, les notes et explications restent lisibles sans les scripts. Les jauges visuelles nécessitent JavaScript. Aucune erreur d’exécution détectée dans la copie instrumentée. Aucun test sur appareil physique ou autre navigateur.
+
+Commit des barres de PV · `b78a8ae` — `feat: replace special techniques with skill health bars`
