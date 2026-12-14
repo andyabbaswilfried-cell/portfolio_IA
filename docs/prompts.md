@@ -566,3 +566,158 @@ Interprétation de « pvv » retenue pour cette version : points de vie (PV). D
 **Contrôles dans Chrome.** Les 15 largeurs de la phase 3.2 ont été retestées. Aucun chevauchement entre nom et note ni débordement horizontal constaté. Le remplissage correspond à HTML 3/3, CSS 2/3, JavaScript 2/3 et Python 1,5/3. Les quatre volets passent les contrôles d’ouverture et de fermeture. Tab, Entrée puis Espace ont également été vérifiés sur HTML. À 390 px, les notes et explications restent lisibles sans les scripts. Les jauges visuelles nécessitent JavaScript. Aucune erreur d’exécution détectée dans la copie instrumentée. Aucun test sur appareil physique ou autre navigateur.
 
 Commit des barres de PV · `b78a8ae` — `feat: replace special techniques with skill health bars`
+
+## 14 décembre 2026 · P03.4 — Audit après intégration du maillot et des PV
+
+### Prompt intégral
+
+```text
+## Contexte
+
+La fiche de joueur et les compétences gamifiées sont désormais intégrées. Les techniques spéciales ont été remplacées par des barres de PV et le maillot a été personnalisé.
+
+
+
+Le dernier audit Lighthouse, réalisé avant ces modifications, affichait un score de performance de 95/100.
+
+## Objectif
+
+Vérifier la qualité de l'implémentation actuelle et identifier les éventuelles régressions avant de poursuivre le développement.
+
+## Mission
+
+Réalise un audit portant sur :
+
+- La cohérence de l'identité visuelle.
+- La lisibilité des barres de PV.
+- La qualité et le poids des nouvelles illustrations.
+- Le responsive design.
+- L'accessibilité et la navigation au clavier.
+- Les performances de chargement.
+- La maintenabilité du code.
+- Les éventuelles duplications HTML, CSS et JavaScript.
+- Les régressions sur les fonctionnalités existantes.
+
+## Critères d'acceptation
+
+- Performance Lighthouse : minimum 95.
+- Accessibilité : 100.
+- Bonnes pratiques : 100.
+- SEO : 100.
+- LCP inférieur ou égal à 2,5 secondes.
+- CLS inférieur ou égal à 0,1.
+- Aucune erreur JavaScript détectée.
+- Aucun débordement horizontal entre 320 et 1920 pixels.
+
+## Méthodologie
+
+1. Analyse l'état actuel du dépôt.
+2. Exécute les tests disponibles.
+3. Compare les résultats avec ceux de l'étape 2.5.
+4. Classe les problèmes par gravité : critique, majeur, mineur.
+5. Propose des solutions en expliquant leurs avantages et leurs inconvénients.
+6. Attends ma validation avant toute modification du code.
+
+Ne modifie pas l'identité visuelle sans mon autorisation.
+
+## Rapport attendu
+
+Présente les résultats sous forme de tableaux comparatifs, accompagnés des preuves disponibles.
+
+
+
+Distingue clairement les tests réellement exécutés des vérifications théoriques.
+
+
+
+Documente ce prompt et les résultats dans docs/prompts.md.
+
+
+
+Après validation et correction, effectue un commit atomique par amélioration indépendante.
+
+
+
+Ne réalise aucun push.
+```
+
+### Périmètre et méthode
+
+Version auditée `5d60154`, branche `main`, propre au début du contrôle. Référence historique dans la section « Étape 2.5 » de ce journal. Pour le témoin local, le serveur a lu depuis `a73e49e` les trois sources de l’accueil qui existaient déjà et ont changé (`index.html`, `css/sections.css`, `css/animations.css`), en normalisant les fins de ligne. Les ressources inchangées ont été servies à l’identique. Aucun changement de branche ni modification du site. Seul le présent journal a été mis à jour.
+
+Méthode de prompt engineering employée : critères mesurables fixés avant les tests, comparaison avec une version témoin, répétition des mesures et séparation entre observations et hypothèses. Le banc de test temporaire a fonctionné hors des fichiers du site. Le dépôt ne contient ni commande de test configurée ni dépendance Lighthouse locale.
+
+### Lighthouse mobile · Mesures exécutées
+
+Chrome sous Windows, Lighthouse 13.6.0, mode Navigation, Moto G Power émulé, 4G lente simulée, chargement initial. Serveur local HTTP sans cache ni compression de transport. Les mesures de la page actuelle ont porté sur la racine sans ancre et sans instrumentation. Le témoin a été servi sous `/avant/`. L’ordre était actuel 1, témoin, actuel 2, actuel 3. Les nombres sont ceux des rapports affichés dans les outils de développement.
+
+| Mesure | Perf. | Access. | Bonnes pratiques | SEO | FCP | LCP | CLS | Blocage total | Speed Index |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2.5, historique | 95 | 100 | 100 | 100 | — | 2,2 s | 0 | 220 ms | — |
+| 2.5, témoin local | 99 | 100 | 100 | 100 | 1,0 s | 2,2 s | 0 | 50 ms | 1,0 s |
+| Actuel 1 | 78 | 100 | 100 | 100 | 1,1 s | 2,8 s | 0 | 710 ms | 1,2 s |
+| Actuel 2 | 96 | 100 | 100 | 100 | 1,1 s | 2,8 s | 0 | 40 ms | 1,1 s |
+| Actuel 3 | 94 | 100 | 100 | 100 | 1,1 s | 2,8 s | 0 | 150 ms | 1,1 s |
+| Médiane actuelle | 94 | 100 | 100 | 100 | 1,1 s | 2,8 s | 0 | 150 ms | 1,1 s |
+
+La médiane résume les essais, sans remplacer le minimum demandé. Un seul des trois atteint 95. Aucun ne respecte les 2,5 s de LCP. L’écart de 0,6 s avec l’étape 2.5 se retrouve sur les trois mesures. Les quatre autres seuils Lighthouse sont respectés à chaque fois. Chrome signale une incidence des extensions pour le premier essai actuel. Le blocage varie de 40 à 710 ms. Ces données ne suffisent pas à imputer le premier score au script des PV.
+
+### Images et chargement
+
+Dans le troisième rapport, le détail du LCP désigne `img.team` ([index.html, lignes 40 à 43](../index.html)), l’image principale de l’accueil. Les deux nouvelles illustrations sont demandées dans le scénario mobile. Le terrain est un arrière-plan CSS en `cover` dès le chargement. Le maillot possède `loading="lazy"` et des dimensions explicites mais une seule taille de fichier.
+
+| Ressource vue par Lighthouse | Poids fichier | Gain estimé par Lighthouse, essai 1 |
+| --- | ---: | ---: |
+| [Accueil, 1 056 px](../assets/images/club-raimon-1056.jpg) | 157 681 octets | 109,4 Kio |
+| [Terrain, 1 500 × 750](../assets/images/terrain-raimon.jpg) | 290 770 octets | 100,8 Kio |
+| [Maillot, 880 × 399](../assets/images/maillot-andy-abbas.jpg) | 72 760 octets | 58,2 Kio |
+| [Ballon, 768 px](../assets/images/frappe-raimon-768.jpg) | 47 107 octets | 33,6 Kio |
+
+Les deux nouvelles illustrations ajoutent 363 530 octets, soit 355,0 Kio. Les gains potentiels du diagnostic « Improve image delivery » sont des estimations, dont 159 Kio sur ces deux fichiers et 302,1 Kio au total selon le rapport. Aucun gain n’a été mesuré après optimisation.
+
+Pour les mêmes variantes de l’accueil et du ballon, la somme des fichiers uniques de la page passe de 223 278 à 597 406 octets, soit environ +168 %. Calcul à partir des octets des réponses locales, hors en-têtes, requêtes répétées, extensions, journal et maquettes. Ce calcul ne correspond pas à un relevé du trafic d’un site déployé. L’hypothèse d’une concurrence réseau entre le décor et l’image principale reste à tester isolément.
+
+### Fonctionnement et affichage · Tests exécutés
+
+Une page de test temporaire a chargé les deux documents dans des cadres Chrome de 832 px de hauteur. Chaque série couvre les 1 601 largeurs entières de 320 à 1 920 px inclus, par pas de 1 px CSS. Les copies avec scripts surveillaient les événements d’erreur et les rejets non traités. Les copies sans scripts omettaient les balises `script`. Le test compare `scrollWidth` à `clientWidth` sur la page, vérifie aussi des conteneurs internes et recherche un chevauchement entre les noms de technologie et les notes.
+
+| Configuration | Avec JavaScript | Sans JavaScript |
+| --- | ---: | ---: |
+| Accueil, volets fermés | 1 601/1 601 | 1 601/1 601 |
+| Accueil, quatre volets ouverts | 1 601/1 601 | 1 601/1 601 |
+| Nuancier | 1 601/1 601 | 1 601/1 601 |
+
+Aucun débordement horizontal constaté sur les 9 606 mesures. Aucun événement d’erreur ou rejet non traité détecté dans le banc de test. Les ancres internes, les identifiants uniques, les cibles ARIA, l’unicité du titre principal, le contact désactivé et les valeurs de la palette avec scripts ont passé leurs contrôles.
+
+| Vérification complémentaire | Résultat observé |
+| --- | --- |
+| PV | HTML 3/3, CSS 2/3, JavaScript 2/3 et Python 1,5/3. Remplissages conformes à 100 %, 66,7 %, 66,7 % et 50 %. L’arbre d’accessibilité expose les quatre noms et scores. Les notes et les volets restent accessibles sans JavaScript. |
+| Clavier sur les pages réelles | Tab et Entrée ouvrent le menu. Échap depuis le premier lien le ferme. Entrée le rouvre, puis « À propos » mène à la fiche. Accès aux compétences, ouverture de HTML avec Entrée, fermeture avec Espace, retour en haut, accès aux projets puis au nuancier et à son lien d’évitement vérifiés. |
+| Structure et références | Les trois scripts passent l’analyse syntaxique. Avant l’ajout du présent rapport, 66 références locales des pages, des styles et des documents ont été vérifiées sans cible manquante. |
+| Copie du nuancier | En test isolé avec une interface de presse-papiers simulée, réussite, refus et API absente produisent les trois comportements attendus pour `#1254B5`. Aucun essai de copie dans le presse-papiers réel. |
+| Robustesse du calcul | Test isolé du script existant. `1,5/3 PV` et `1.5/3 PV` donnent 50 %. Des espaces autour de la barre oblique ou une espace insécable avant PV empêchent la création de la jauge. Les quatre valeurs du site utilisent le format accepté. |
+
+### Lecture visuelle et revue du code
+
+Les contrôles visuels à 320, 390 et 1 440 px montrent les bandeaux bleus, les accents jaunes et les écussons de Raimon sur les deux panneaux. Le nom sur le maillot reste lisible et le titre HTML le répète. Les silhouettes de cœur sont masquées sous le seuil de 24 rem, sans perte de la note. Les barres ont une largeur de 217, 279 et 549 px dans les trois cadres respectifs. Le demi-segment de Python se distingue des segments pleins. À 320 px, « full-stack » passe sur deux lignes et le chevron est proche de « PV », sans chevauchement détecté.
+
+À 320 px, le fond de 1 500 × 750 couvre une zone de 305 × 1 415 px. La règle `cover` agrandit donc l’image et en recadre fortement les côtés. Le décor paraît moins net que le maillot. Ce dernier mesure 239 × 109 px dans cette vue et 404 × 183 px à 1 440 px. Le choix de variantes devra tenir compte de la densité d’écran.
+
+Calculs sur des couleurs CSS sélectionnées, hors anticrénelage. Le blanc sur le bleu `#2875C8` donne un contraste de 4,70:1, le bleu nuit sur l’orange `#FFAD00` donne 7,78:1 et le vert `#12A555` sur la piste `#223A62` donne 3,54:1. L’information est également écrite en chiffres. Ces calculs ne couvrent pas chaque pixel des dégradés.
+
+La structure HTML utilise quatre éléments `details` natifs avec leur propre contenu ([index.html](../index.html), lignes 104 à 131). La répétition du balisage conserve le fonctionnement sans script. Une seule boucle dans [js/skills.js](../js/skills.js) traite les quatre notes. Le maximum 3 et le suffixe PV sont liés au format du texte. Le polygone éclair est identique dans [css/hero.css](../css/hero.css), ligne 127, et [css/profile.css](../css/profile.css), ligne 54. Les styles de la fiche restent séparés et la transition du chevron respecte la règle existante de réduction de mouvement. L’ancien maillot et les médaillons ne sont plus demandés par l’accueil.
+
+### Priorités et solutions proposées, en attente de validation
+
+Aucun problème critique bloquant la navigation ou l’accès au contenu n’a été observé.
+
+| Gravité | Constat | Proposition indépendante | Avantage | Limite ou risque |
+| --- | --- | --- | --- | --- |
+| Majeur | LCP de 2,8 s et performance sous 95 sur deux essais | Optimiser en premier les variantes de `img.team` avec un format moderne et un repli JPEG. Contrôler le cadrage et les valeurs de `sizes`. | Agit sur l’élément LCP identifié. | Fichiers supplémentaires, risque d’artefacts ou de netteté réduite. Gain de temps à mesurer. |
+| Majeur | Décor de 284 Kio demandé dès le chargement, recadrage prononcé | Tester séparément un terrain compressé avec une variante verticale et un chargement différé sous la ligne de flottaison. | Moins de ressources concurrentes et meilleur cadrage potentiel. | Apparition tardive possible en accès direct à la fiche. Toute adaptation visuelle demande validation. |
+| Mineur | Maillot unique de 880 px | Proposer plusieurs largeurs via `srcset` et `sizes`. | Réduit le transfert sur les petits écrans. | Plus de variantes à gérer, flocage à contrôler sur écrans denses. |
+| Mineur | [js/skills.js](../js/skills.js), ligne 3, dépend des espaces du texte | Tolérer les espaces typographiques et ajouter des tests de format, en conservant une seule note source. | Évite la perte silencieuse d’une jauge lors d’une correction de texte. | Validation des valeurs invalides à maintenir. |
+| Mineur | Polygone CSS répété à deux endroits | Extraire le tracé dans une variable commune de `base.css`. | Évite deux versions du même éclair. | Gain faible et dépendance commune aux deux composants. |
+| Mineur | « PV » proche du chevron sur mobile | Évaluer un peu plus d’espace après le score à 320 px. | Sépare mieux la valeur de la commande. | Moins de place pour les noms longs. |
+
+**Limites et suite.** Comparer chaque changement approuvé séparément sur au moins trois navigations, idéalement avec un profil Chrome dédié sans extensions, en gardant les dimensions, le serveur et le réseau simulé identiques. Les économies en octets ne prédisent pas le LCP. Le profil de test actuel et les extensions peuvent influencer la performance. Aucun appareil physique, autre navigateur, lecteur d’écran ni test de terrain sur site déployé. Aucun nouvel essai du réglage système de réduction des mouvements ni du zoom pendant cet audit. Les scores automatiques ne certifient pas l’accessibilité complète. Aucun correctif, commit ou push effectué pendant l’audit.
