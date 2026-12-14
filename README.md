@@ -17,7 +17,7 @@ La [démonstration de l’étape 1](palette.html) est accessible depuis le premi
 | `css/components.css` | En-tête, navigation, titres et bouton éclair |
 | `css/hero.css`, `css/sections.css`, `css/animations.css` | Accueil responsive, sections et animations facultatives |
 | `css/profile.css` | Carte de joueur, barres de PV, légende et disposition des panneaux |
-| `js/skills.js` | Remplissage des barres de PV à partir des notes écrites |
+| `js/skills.js` | Chargement différé du terrain et remplissage des barres de PV à partir des notes écrites |
 | `js/navigation.js` | Menu mobile, clavier et changement de largeur |
 | `css/preview.css` | Décor et nuancier de démonstration |
 | `js/palette.js` | Affichage et copie des codes couleur |
@@ -35,7 +35,7 @@ La [démonstration de l’étape 1](palette.html) est accessible depuis le premi
 
 ## Mettre à jour et vérifier les compétences
 
-Dans `index.html`, chercher `id="competences"`. Chaque élément `details` regroupe le nom, la note et l’explication d’une technologie. Modifier uniquement le texte de `.level` pour changer une note sur trois. Conserver le format `1,5/3 PV` avec le suffixe `PV`. Le script recalcule les jauges à chaque chargement.
+Dans `index.html`, chercher `id="competences"`. Chaque élément `details` regroupe le nom, la note et l’explication d’une technologie. Modifier uniquement le texte de `.level` pour changer une note sur trois. Utiliser par exemple `1,5/3 PV`. Le script accepte un point ou une virgule, des espaces autour de la barre oblique et au moins un espace avant `PV`. Si le format est invalide ou la note hors de l’intervalle de 0 à 3, seul le texte est affiché.
 
 1. Suivre « À propos » puis « Voir mes compétences ». Vérifier les deux panneaux côte à côte à 1 024 px et l’empilement à 768 px. Tester aussi 320 px et le zoom à 200 %.
 2. Contrôler que les noms et notes restent lisibles avant d’ouvrir les volets. La note de 1,5/3 correspond à une barre à moitié remplie.

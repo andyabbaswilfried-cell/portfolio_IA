@@ -13,7 +13,7 @@ if (club && "IntersectionObserver" in window) {
 
 // Le texte HTML reste lisible et à jour même si JavaScript est désactivé.
 for (const level of document.querySelectorAll(".skills .level")) {
-  const match = level.textContent.trim().match(/^(\d+(?:[.,]\d+)?)\/3 PV$/);
+  const match = level.textContent.trim().match(/^(\d+(?:[.,]\d+)?)\s*\/\s*3\s+PV$/i);
   if (!match) continue;
   const score = Number(match[1].replace(",", "."));
   if (score > 3) continue;
