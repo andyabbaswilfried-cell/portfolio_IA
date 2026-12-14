@@ -313,3 +313,232 @@ Chaque image associe le texte commun et sa variante, séparés par un retour à 
 Les trois PNG ont été examinés et leurs empreintes SHA-256 comparées aux originaux. Seuls le journal et les maquettes sont ajoutés à cette étape. Les images ne sont pas chargées par le site.
 
 Après intégration, vérifier les ancres, la lecture à 320 px et au zoom, la navigation clavier, le fonctionnement sans JavaScript, la réduction des animations et le poids des ressources. Aucun test de l’interface de l’étape 3 n’a encore été réalisé.
+
+## 14 décembre 2026 · Étape 3 — Validation de la maquette A et préparation de l’intégration
+
+**P03.1** · La [carte de joueur et le menu d’équipe](maquettes/profil-a-joueur.png) ont été retenus parmi les trois concepts du commit `9dd54ab`. La maquette est validée et les niveaux sont renseignés. Le plan d’intégration et les noms des techniques restent à confirmer.
+
+### Prompt intégral
+
+```text
+## Contexte
+
+Nous poursuivons le développement du portfolio gamifié inspiré de l'univers Inazuma Eleven, dans le cadre d'un challenge exclusivement consacré au prompt engineering.
+
+
+
+Je valide la maquette A : Carte de joueur et menu d'équipe.
+
+## Objectif
+
+Concevoir et intégrer les sections « À propos » et « Compétences » sous la forme d'une fiche de joueur, en conservant une cohérence graphique avec la page d'accueil existante.
+
+## Exigences fonctionnelles
+
+- Présenter mon profil sous la forme d'une carte de joueur.
+- Transformer mes compétences techniques en techniques spéciales.
+- Représenter ma progression à travers un système de niveaux.
+- Distinguer les technologies découvertes, pratiquées et maîtrisées.
+- Présenter mon parcours académique et mes objectifs professionnels.
+- Garantir une navigation intuitive entre les différentes informations.
+
+## Contraintes techniques
+
+- Respecter l'architecture existante.
+- Réutiliser les composants et variables CSS déjà disponibles.
+- Ne pas introduire de dépendances inutiles.
+- Préserver toutes les fonctionnalités existantes.
+- Garantir l'accessibilité et le responsive design.
+- Ne pas inventer de compétences, d'expériences ou de niveaux de maîtrise.
+
+## Méthodologie
+
+Avant toute implémentation :
+
+1. Analyse les fichiers existants.
+2. Identifie les composants réutilisables.
+3. Demande-moi les informations personnelles et techniques manquantes.
+4. Présente ton plan d'implémentation.
+5. Attends ma validation.
+
+Après validation, implémente les fonctionnalités progressivement.
+
+## Critères d'acceptation
+
+- Cohérence graphique avec la page d'accueil.
+- Fidélité à la maquette sélectionnée.
+- Absence de régression.
+- Affichage adapté aux ordinateurs, tablettes et mobiles.
+- Absence d'erreur JavaScript.
+- Informations personnelles et compétences conformes à la réalité.
+
+## Versionnement Git
+
+Effectue un commit atomique après chaque fonctionnalité implémentée et validée.
+
+
+
+Utilise la convention Conventional Commits :
+
+- feat: add player profile section
+- feat: add gamified technical skills
+- docs: update prompt engineering journal
+
+Ne réalise aucun push sans mon autorisation.
+
+## Documentation
+
+Ajoute ce prompt intégral au fichier docs/prompts.md.
+
+
+
+Documente également :
+
+- Les techniques de prompt engineering utilisées.
+- Les décisions techniques.
+- Les fichiers modifiés.
+- Les difficultés rencontrées.
+- Les prompts correctifs.
+- Les tests réellement exécutés.
+- Les résultats obtenus.
+- Les identifiants des commits associés.
+
+Ne prétends jamais avoir effectué un test que tu n'as pas réellement exécuté. pose moi des questions par ra^pport aux technos si jamais
+```
+
+### Précisions de l’utilisateur
+
+Technologies à afficher
+
+> html/python,js,css
+
+Parcours à afficher
+
+> Garder seulement ces informations
+
+Le profil reprend le Bachelor 1 Informatique à Ynov Bordeaux, l’objectif de devenir développeur full-stack et les trois centres d’intérêt déjà indiqués.
+
+Autoévaluation sur trois niveaux
+
+> html 3 css 2 python 1.5 js 2
+
+| Technologie | Niveau déclaré | Libellé proposé | Nom de technique proposé |
+| --- | --- | --- | --- |
+| HTML | 3/3 | Maîtrise | Fondation céleste |
+| CSS | 2/3 | Pratique | Tornade chromatique |
+| Python | 1,5/3 | Entre découverte et pratique | Spirale de feu |
+| JavaScript | 2/3 | Pratique | Éclair dynamique |
+
+Pour conserver le demi-point de Python, afficher un écusson plein, un à moitié rempli et un vide. Garder la valeur « 1,5 sur 3 » en texte pour que le niveau soit lisible indépendamment de l’illustration.
+
+### Analyse préalable
+
+**Techniques de prompt engineering.** Le rappel du contexte et le choix de la maquette prolongent le prompt de conception. La décomposition en étapes sépare l’analyse, la validation et l’intégration. Les contraintes interdisent d’attribuer des acquis supposés. Les critères d’acceptation guident les vérifications à prévoir avant chaque commit.
+
+**Constats.** Dans `index.html`, le menu pointe déjà vers `#a-propos`. Cette section contient une présentation courte et un lien de retour. La maquette réunit les textes et le décor dans un seul PNG. Les cinq écussons vides ne définissent aucune échelle de maîtrise. Aucun maillot isolé ne figure parmi les ressources suivies par Git.
+
+**Plan proposé.**
+
+1. Garder les ancres existantes et construire la fiche en HTML avec un maillot décoratif local. Réutiliser l’écusson de Raimon, la palette, `.container` et le focus de `css/base.css`, le lettrage `.electric` de `css/hero.css` et les bandeaux de `css/sections.css`.
+2. Créer une section `#competences` accessible depuis la fiche. Afficher trois écussons et le niveau écrit pour chaque technologie confirmée. Réserver les détails dépliables aux exemples fournis. Empiler les panneaux sur petit écran et respecter la préférence de réduction des animations dans `css/animations.css`.
+3. Vérifier la fidélité visuelle, le clavier, les ancres, le menu mobile, la console et les liens existants à chaque étape. Consigner les résultats, les éventuelles corrections et les identifiants Git après validation.
+
+**État au cadrage.** Seul `docs/prompts.md` a été modifié. La revue a porté sur les sources, les ressources et l’historique Git. Aucun test de l’interface de l’étape 3, prompt correctif ou commit fonctionnel à ce stade.
+
+## 14 décembre 2026 · P03.2 — Intégration de la maquette A
+
+### Prompt intégral
+
+```text
+Je valide l'option A, le plan d'implémentation et les noms des techniques spéciales.
+
+### Exigences complémentaires
+
+- Affiche systématiquement le véritable nom de chaque technologie à côté de sa technique spéciale.
+- Présente les niveaux comme une autoévaluation évolutive de mes compétences.
+- Respecte les niveaux communiqués : HTML 3/3, CSS 2/3, JavaScript 2/3 et Python 1,5/3.
+- Conserve une apparence immersive inspirée d'Inazuma Eleven, sans compromettre la lisibilité professionnelle.
+- Centralise les données des compétences afin de faciliter leur modification future.
+- Évite les animations excessives et les interactions purement décoratives.
+
+### Processus d'exécution
+
+Pour chaque phase :
+
+1. Implémente la fonctionnalité.
+2. Vérifie les critères d'acceptation précédemment définis.
+3. Identifie et corrige les éventuelles régressions.
+4. Documente les résultats et les limites.
+5. Effectue un commit atomique.
+
+En cas d'ambiguïté majeure, demande ma validation plutôt que de prendre une décision arbitraire.
+
+### Rapport final
+
+Présente un tableau contenant :
+
+- Les fonctionnalités implémentées.
+- Les fichiers modifiés.
+- Les tests exécutés et leurs résultats.
+- Les éventuels problèmes non résolus.
+- Les identifiants des commits.
+- Les critères d'acceptation validés ou non validés.
+
+Ajoute ce prompt intégral au journal des prompts.
+
+
+
+Ne réalise aucun push.
+
+
+
+Tu peux commencer l'implémentation.
+```
+
+**Méthode.** Le prompt reprend la décision de conception, fixe les valeurs attendues et impose des contrôles avant chaque commit. La réponse attendue suit un format structuré. Les résultats ci-dessous distinguent le contrôle du contenu, les essais dans Chrome et les limites.
+
+### Phase 3.1 · Carte de joueur
+
+Dans `index.html`, la fiche remplace le paragraphe de présentation. Les ancres existantes sont conservées. Les styles propres à la fiche vont dans `css/profile.css`. Les anciennes règles de présentation ont été retirées de `css/sections.css`. La palette, le lettrage, le focus et l’écusson existants sont réutilisés. Aucun script supplémentaire.
+
+**Prompts exacts · ImageGen intégré.** Les deux générations utilisent [la maquette A](maquettes/profil-a-joueur.png) comme référence. Les originaux ont été exportés en JPEG avec System.Drawing.
+
+[Terrain](../assets/images/terrain-raimon.jpg) · 1 500 × 750 px, 290 770 octets
+
+> Image 1 = maquette validée. Extraire et compléter uniquement le paysage de fond sans interface. Illustration anime panoramique 2:1, décor peint comme dans Inazuma Eleven saison 1, journée lumineuse, ciel bleu azur intense avec gros cumulus blancs, collège Raimon face au spectateur, tours blanches et baies bleues sur les côtés, grand éclair doré sur le toit au centre, arbres verts, terrain de football en terre et buts blancs, liseré d’herbe verte au premier plan tout en bas. Le ciel occupe le tiers supérieur. Les bords gauche et droit doivent être particulièrement beaux, le centre sera masqué par du HTML. Plein cadre sans aucun panneau, texte, carte, maillot, logo d’interface ni personnage.
+
+[Maillot](../assets/images/maillot-raimon.jpg) · 880 × 400 px, 62 396 octets
+
+> Image 1 = référence pour le maillot de la fiche de joueur en haut à gauche. Recrée uniquement cette vignette illustrée, format panoramique 2.2:1, plein cadre. Gros plan du DOS du maillot de foot jaune du collège Raimon avec ses manches bleu pétrole foncé, poignets et col dorés et le grand éclair anguleux bleu nuit bien visible et entier au dos. Il est vide sans porteur, debout, centré, symétrique, les manches visibles. Le col près du bord supérieur, le bas du vêtement coupé par le bord inférieur comme dans la maquette. Uniquement du ciel bleu lumineux avec quelques nuages blancs derrière. Illustration anime Inazuma Eleven identique à la maquette, contours nets et ombres en cel shading, reflets sur tissu. Sans cadre, texte, numéro, personne, cintre, interface, panneau ni décor supplémentaire.
+
+**Vérifications effectuées.** Un serveur local temporaire a chargé la page dans des cadres Chrome de 320, 390, 768, 900, 1 024 et 1 440 px. Les contrôles ont vérifié le profil, les images de la carte, les ancres, les identifiants, les références ARIA et les débordements. En mode compact, le test a simulé l’ouverture du menu et Échap puis contrôlé le retour du focus. Le lien « Retour en haut » a été activé au clavier sur la page réelle.
+
+**Correction.** Le fond incliné du bandeau dépassait de sa boîte. Après réduction de sa largeur et ajustement du banc de test pour respecter les largeurs CSS, les six contrôles passent. La carte a aussi été examinée visuellement dans Chrome. Ces essais sur ordinateur ne couvrent ni les appareils physiques ni les lecteurs d’écran.
+
+Commit de la carte de joueur · `9964400` — `feat: add player profile section`
+
+### Phase 3.2 · Techniques spéciales
+
+Les données sont regroupées dans `index.html`, section `#competences`. Chaque bloc `details` contient le nom réel, la technique, la note et une explication du rôle de la technologie. Ces explications ne revendiquent aucune expérience personnelle. Le niveau et les noms restent visibles lorsque le volet est fermé.
+
+Le script différé `js/skills.js` lit la note de chaque `.level` et ajoute les écussons décoratifs. Une seule modification de la note écrite suffit pour mettre à jour le dessin. La virgule de « 1,5/3 » donne un remplissage de 50 %. Le niveau chiffré reste disponible sans script. Le fichier `assets/icons/techniques.svg` regroupe les quatre médaillons. Les styles se trouvent dans `css/profile.css` et la transition du chevron dans `css/animations.css`. Le jaune signale la technique ouverte ou ciblée au clavier. Le chevron indique si le détail est ouvert.
+
+**Problèmes et corrections.** Sur petit écran, le chiffre 3 pouvait se retrouver séparé de « Maîtrise ». Chaque repère forme maintenant un groupe. Le masque des écussons est intégré au CSS pour préserver l’ouverture locale. Les corrections ont été guidées par les contrôles du même prompt. Aucun prompt correctif supplémentaire n’a été fourni par l’utilisateur.
+
+**Essais réalisés dans Chrome sur Windows.**
+
+- Contrôles dans 15 cadres de 320, 375, 384, 385, 390, 560, 561, 768, 900, 991, 992, 1 024, 1 280, 1 440 et 1 920 px. Les quatre couples technologie/technique, les notes, les taux de remplissage, l’ouverture et la fermeture de chaque fiche, les ancres, les références ARIA et l’absence de débordement horizontal ont passé les contrôles. Les largeurs incluent la barre de défilement.
+- Inspection visuelle de plusieurs formats, notamment 320, 390, 768, 992 et 1 440 px. Les deux panneaux sont côte à côte à partir de 62 rem. Le maillot et les médaillons reprennent la composition de la maquette avec quatre lignes et trois écussons. Le zoom à 200 % a été contrôlé puis réinitialisé.
+- Tab et Entrée depuis « À propos » vers « Compétences », ouverture de HTML avec Entrée, fermeture avec Espace, puis ouverture de Python avec Espace. Le détail de Python est apparu dans l’arbre d’accessibilité. Vérification du lien des projets vers `palette.html`.
+- À 390 px, deux copies temporaires de la page ont été chargées dans des cadres, avec les scripts puis sans les balises de script. Menu disponible, quatre explications dépliables, noms et notes lisibles, images HTML décodées. Aucun événement d’erreur ni rejet de promesse non traité détecté sur la copie instrumentée. Ce contrôle ne couvre pas tous les messages de la console.
+- Ouverture directe de `index.html#competences` en fichier local. Les quatre médaillons et le demi-écusson de Python sont visibles.
+
+**Limites.** Les tests dans des cadres ne remplacent pas un essai tactile sur appareil physique. Aucun lecteur d’écran, autre navigateur, audit Lighthouse ou réglage système de réduction des animations testé pour cette étape.
+
+Commit des compétences · `ad85c19` — `feat: add gamified technical skills`
+
+### Phase 3.3 · Documentation et traçabilité
+
+Mise à jour de `README.md` et de `docs/prompts.md`. Le README décrit la mise à jour des notes et les contrôles manuels. La vérification locale des deux pages, des feuilles de style et des deux fichiers Markdown a trouvé 64 références de fichiers ou d’ancres, toutes résolues. Les deux prompts d’intégration et les deux prompts ImageGen sont présents intégralement dans le journal.
+
+Le commit de documentation contient son propre historique. Pour retrouver son identifiant, utiliser `git log -1 --format=%h --grep="^docs: update prompt engineering journal$" -- docs/prompts.md`. Aucun push.
