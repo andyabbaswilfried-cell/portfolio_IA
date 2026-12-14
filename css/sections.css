@@ -35,13 +35,10 @@
   padding-block: clamp(2.5rem, 6vw, 6rem);
 }
 .project img { width: 100%; height: auto; border-radius: 1rem; }
-.project h3, .about h2 { font-size: clamp(1.45rem, 2.3vw, 2.4rem); }
-.project p, .about p { max-width: 62ch; margin-block: 1rem; line-height: 1.65; }
+.project h3 { font-size: clamp(1.45rem, 2.3vw, 2.4rem); }
+.project p { max-width: 62ch; margin-block: 1rem; line-height: 1.65; }
 .resources { display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; }
-.resources a, .about a { font-weight: 700; text-underline-offset: .25em; }
-.resources a { color: var(--blue); }
-.about { background: var(--navy); color: white; padding-block: 3rem; }
-.about a { color: var(--yellow); }
+.resources a { color: var(--blue); font-weight: 700; text-underline-offset: .25em; }
 
 
 @media (max-width: 56rem) {

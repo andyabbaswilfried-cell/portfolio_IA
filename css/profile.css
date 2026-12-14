@@ -1,0 +1,109 @@
+/* Fiche de Raimon. Les découpes restent sur les éléments décoratifs. */
+.club {
+  background: var(--sky) url("../assets/images/terrain-raimon.jpg") center / cover;
+  padding-block: clamp(4rem, 7vw, 7rem) 2rem;
+}
+
+.club .container {
+  display: grid;
+  justify-content: center;
+  grid-template-columns: minmax(0, 29rem);
+  gap: 2rem;
+}
+
+.club-panel {
+  --inset: clamp(.7rem, 1.4vw, 1.4rem);
+  position: relative;
+  scroll-margin-top: 5rem;
+  padding: 0 var(--inset) 1.4rem;
+  border: .22rem solid var(--navy);
+  border-radius: 2rem 1rem;
+  box-shadow: inset 0 0 0 .2rem white, inset 0 0 0 .42rem var(--blue),
+              0 .35rem 0 var(--navy), 0 .65rem 1rem #071c5066;
+}
+
+.club-heading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .16em;
+  margin: -.87em 0 .22em;
+  font-size: clamp(1.7rem, 3.2vw, 3.25rem);
+  padding-right: .55em;
+}
+
+.club-heading::before {
+  content: "";
+  position: absolute;
+  inset: 9% .32em 5% .6em;
+  background: linear-gradient(175deg, #76ddff, #2e9cff);
+  border-block: .08em solid var(--navy);
+  transform: skew(-20deg);
+  box-shadow: 0 .1em 0 #064b9f;
+}
+
+.club-heading img { position: relative; width: 1.8em; height: auto; margin-left: -.27em; }
+.club-heading .electric { letter-spacing: -.045em; }
+.club-heading .electric::after { display: none; }
+
+.club-heading::after, .profile li::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  background: var(--gold);
+  clip-path: polygon(42% 0, 100% 0, 58% 36%, 97% 36%, 0 100%, 32% 56%, 0 56%);
+  width: .8em;
+  height: 1.18em;
+}
+
+.club-heading::after { margin-left: auto; transform: skew(-8deg); }
+
+.profile {
+  background: linear-gradient(125deg, var(--paper) 50%, #e1efff);
+  font-size: clamp(1rem, 1.4vw, 1.3rem);
+  font-weight: 700;
+  font-style: italic;
+}
+
+.jersey {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .75rem .3rem;
+}
+
+.profile h3, .profile h4 {
+  font: italic 900 1.15em/1.2 var(--display-font);
+  margin: .65em 0 .23em;
+  padding: .12em 1.2em .18em .55em;
+  background: linear-gradient(100deg, #ffae00, #ffe931 68%, var(--yellow));
+  clip-path: polygon(0 0, 100% 0, 94% 48%, 99% 48%, 92% 100%, 0 100%);
+}
+
+.profile h3 { margin-top: .13em; font-size: 1.7em; }
+.profile h4 { width: fit-content; }
+.profile ul { list-style: none; padding: 0; }
+
+.profile p, .profile li {
+  background: linear-gradient(108deg, var(--ice), #a1d9ff 72%, transparent);
+  padding: .12em .65em;
+}
+
+.profile li { display: flex; gap: .48em; align-items: center; margin-top: .18em; }
+.profile li::before { background: var(--navy); }
+
+.back-top {
+  justify-self: center;
+  padding: .6rem 1.25rem;
+  border-radius: .5rem;
+  background: var(--navy);
+  color: var(--paper);
+  font-weight: 700;
+  text-underline-offset: .25em;
+}
+
+@media (max-width: 24rem) {
+  .club-heading::after { display: none; }
+  .club-heading { font-size: 1.43rem; }
+  .profile h3 { font-size: 1.45em; }
+}

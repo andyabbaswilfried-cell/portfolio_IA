@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/profile.css">
   <link rel="stylesheet" href="css/animations.css">
   <script src="js/navigation.js"></script>
 </head>
@@ -70,13 +71,28 @@
         </div>
       </article>
     </section>
-    <section id="a-propos" class="about" aria-labelledby="titre-profil">
+    <div class="club">
       <div class="container">
-        <h2 id="titre-profil">À propos</h2>
-        <p>Je m’appelle Andy Abbas et je suis étudiant en informatique. Je partage ici mes projets et ma progression dans un univers inspiré d’Inazuma Eleven.</p>
-        <a href="#accueil">Retour en haut ↑</a>
+        <section id="a-propos" class="club-panel profile" aria-labelledby="titre-profil">
+          <h2 class="club-heading" id="titre-profil">
+            <img src="assets/icons/raimon.svg" width="110" height="110" alt="">
+            <span class="electric">À propos</span>
+          </h2>
+          <img class="jersey" src="assets/images/maillot-raimon.jpg" width="880" height="400" loading="lazy" alt="">
+          <h3>Andy Abbas</h3>
+          <p class="course">Bachelor 1 Informatique<br>Ynov Bordeaux</p>
+          <h4>Objectif</h4>
+          <p>Devenir développeur full-stack</p>
+          <h4>Centres d’intérêt</h4>
+          <ul>
+            <li>Développement web</li>
+            <li>Algorithmique</li>
+            <li>Architecture logicielle</li>
+          </ul>
+        </section>
+        <a class="back-top" href="#accueil">Retour en haut ↑</a>
       </div>
-    </section>
+    </div>
   </main>
 </body>
 </html>
