@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100">
+  <defs>
+    <radialGradient id="sky">
+      <stop stop-color="#fff"/>
+      <stop offset=".5" stop-color="#38bdff"/>
+      <stop offset="1" stop-color="#0b308f"/>
+    </radialGradient>
+    <linearGradient id="ice" x2="0" y2="1">
+      <stop stop-color="white"/>
+      <stop offset=".5" stop-color="#52ecff"/>
+      <stop offset="1" stop-color="#1176ff"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#ffffac"/>
+      <stop offset=".42" stop-color="#ffdc17"/>
+      <stop offset="1" stop-color="#ff7900"/>
+    </linearGradient>
+    <g id="medal">
+      <path d="M25 4H75L99 50 75 96H25L1 50Z" fill="#fdffff" stroke="#031e51" stroke-width="2"/>
+      <path d="M27 8H73L94 50 73 92H27L6 50Z" fill="url(#sky)" stroke="#184d98" stroke-width="3"/>
+      <path d="M29 12L49 39 62 9 59 40 86 41 61 48 85 60 56 56 69 89 47 64 29 89 39 60 11 50 39 48Z" fill="#fff" opacity=".48"/>
+    </g>
+  </defs>
+  <use href="#medal"/>
+  <use href="#medal" x="100"/>
+  <use href="#medal" x="200"/>
+  <use href="#medal" x="300"/>
+  <!-- Terre -->
+  <g stroke="#402a50" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M12 61L32 44 43 23 62 20 73 45 87 56 72 77 36 83Z" fill="#bc5625"/>
+    <path d="M12 61L32 44 43 23 62 20 51 35 46 61 36 54 28 65ZM62 20L73 45 87 56 69 53 60 41Z" fill="url(#gold)"/>
+    <path d="M21 71L44 65 54 50 70 60 80 67 63 77 42 79Z" fill="#fd9117"/>
+    <path d="M20 31L28 22 32 34 22 40ZM72 22L83 31 77 39 69 32Z" fill="#ffc637"/>
+  </g>
+  <path d="M33 44L43 23 61 20 48 27Z" fill="white"/>
+  <!-- Vent -->
+  <g transform="translate(100)" stroke="#084db2" stroke-width="2">
+    <path d="M28 82C50 67 36 65 37 60 5 64 9 28 53 18 98 9 95 47 64 54 78 68 42 79 28 82Z" fill="url(#ice)"/>
+    <path d="M22 64C48 63 69 47 53 46 37 45 32 54 25 51 15 46 38 25 60 27 33 32 26 48 40 40 55 31 75 36 67 47 58 59 39 66 22 64Z" fill="#0579d7" stroke="none"/>
+    <path d="M20 62C49 63 68 42 46 49M24 37C40 17 75 13 78 26M38 74Q73 59 66 50" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- Foudre -->
+  <g transform="translate(200)">
+    <path d="M56 12L80 10 54 42 77 36 22 91 40 56 17 64Z" fill="url(#gold)" stroke="#332455" stroke-width="3"/>
+    <path d="M59 16L69 15 43 49 62 44 34 75 47 51 29 57Z" fill="#fffeba"/>
+    <path d="M12 49L28 39 23 53 46 29M60 71L75 58 72 71 90 50" fill="none" stroke="#fff" stroke-width="2.5"/>
+  </g>
+  <!-- Feu -->
+  <g transform="translate(300)">
+    <path d="M43 85Q16 77 21 51L29 37Q28 52 35 51C50 34 31 35 51 11 49 28 77 30 63 51Q76 46 75 34C94 60 71 90 43 85Z" fill="#ff4218" stroke="#63173c" stroke-width="3"/>
+    <path d="M49 83Q24 77 32 55C35 73 58 46 50 32 69 46 49 65 73 55Q75 75 49 83Z" fill="url(#gold)"/>
+    <path d="M49 81Q35 75 47 66L55 52Q56 69 64 63Q60 78 49 81Z" fill="#fffbb5"/>
+  </g>
+</svg>

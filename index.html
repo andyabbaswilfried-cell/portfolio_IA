@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/profile.css">
   <link rel="stylesheet" href="css/animations.css">
   <script src="js/navigation.js"></script>
+  <script src="js/skills.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -89,6 +90,54 @@
             <li>Algorithmique</li>
             <li>Architecture logicielle</li>
           </ul>
+          <a class="skills-link" href="#competences">Voir mes compétences</a>
+        </section>
+        <section id="competences" class="club-panel skills" aria-labelledby="titre-competences">
+          <h2 class="club-heading" id="titre-competences">
+            <img src="assets/icons/raimon.svg" width="110" height="110" alt="">
+            <span class="electric">Compétences</span>
+          </h2>
+          <h3>Techniques spéciales</h3>
+          <p>Mon autoévaluation évolue au fil de mes apprentissages.</p>
+
+          <!-- Une fiche par technologie. La note écrite est la source des écussons. -->
+          <details>
+            <summary>
+              <span class="element earth" aria-hidden="true"></span>
+              <span class="tech-name">HTML <span>Fondation céleste</span></span>
+              <span class="level">3/3</span>
+            </summary>
+            <p>HTML structure une page web. Ses balises distinguent les titres, les paragraphes, les liens et les formulaires.</p>
+          </details>
+          <details>
+            <summary>
+              <span class="element wind" aria-hidden="true"></span>
+              <span class="tech-name">CSS <span>Tornade chromatique</span></span>
+              <span class="level">2/3</span>
+            </summary>
+            <p>CSS définit les couleurs, la typographie et la disposition des éléments. Les mises en page peuvent ainsi s’adapter à la taille de l’écran.</p>
+          </details>
+          <details>
+            <summary>
+              <span class="element lightning" aria-hidden="true"></span>
+              <span class="tech-name">JavaScript <span>Éclair dynamique</span></span>
+              <span class="level">2/3</span>
+            </summary>
+            <p>JavaScript permet à une page de réagir à une action, par exemple ouvrir un menu ou filtrer une liste sans recharger la page.</p>
+          </details>
+          <details>
+            <summary>
+              <span class="element fire" aria-hidden="true"></span>
+              <span class="tech-name">Python <span>Spirale de feu</span></span>
+              <span class="level">1,5/3</span>
+            </summary>
+            <p>Python est un langage de programmation qui permet notamment d’écrire des algorithmes et d’automatiser des tâches répétitives.</p>
+          </details>
+          <p class="scale">
+            <span>1 · Découverte</span>
+            <span>2 · Pratique</span>
+            <span>3 · Maîtrise</span>
+          </p>
         </section>
         <a class="back-top" href="#accueil">Retour en haut ↑</a>
       </div>

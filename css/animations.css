@@ -43,4 +43,5 @@
     transition: transform .15s ease;
   }
   #navigation a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+  .skills summary::after { transition: transform .15s ease-out; }
 }
