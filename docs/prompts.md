@@ -854,3 +854,9 @@ L’image LCP pesait 157 681 octets en 1 056 px. Hypothèse : servir du WebP à
 | 1 746 | 517 517 | 213 586 | 37,66 |
 
 Gain confirmé de 30,1 % à 1 056 px. Chrome a décodé les quatre tailles dans des cadres de 320, 390, 768, 1 024 et 1 440 px. Avec la source WebP retirée dans deux copies de test à 390 et 1 440 px, le JPEG est sélectionné et décodé. Les trois visages sont visibles à l’inspection. Aucun effet isolé sur le LCP revendiqué.
+
+### M02 · Compression et chargement du terrain
+
+Le terrain JPEG de 290 770 octets était demandé même en haut de page. Hypothèse : un fond WebP et un déclenchement à proximité réduisent le poids et évitent la requête initiale. Dans `css/profile.css` et `js/skills.js`, le décor est activé à 160 px de la fenêtre par IntersectionObserver, avec accès immédiat par ancre et repli JPEG. Les navigateurs sans prise en charge du report affichent le décor normalement.
+
+WebP 1 500 × 750, qualité 0,79, 215 532 octets (−25,9 %), PSNR 38,24 dB. Dans des cadres de 390, 768, 1 024 et 1 440 px de large et 750 px de haut, aucune requête terrain avant défilement, puis fond WebP chargé et décodé sur la fiche. Accès direct à `#a-propos` vérifié visuellement. Dans un cadre à 390 px avec scripts interdits, le fond était déjà disponible. Hypothèse confirmée pour ces fenêtres. Une fenêtre assez haute pour voir la fiche déclenchera le chargement immédiatement.

@@ -1,7 +1,14 @@
 /* Fiche de Raimon. Les découpes restent sur les éléments décoratifs. */
 .club {
+  --terrain: url("../assets/images/terrain-raimon.webp");
   background: var(--sky) url("../assets/images/terrain-raimon.jpg") center / cover;
+  background-image: image-set(var(--terrain) type("image/webp"), url("../assets/images/terrain-raimon.jpg") type("image/jpeg"));
   padding-block: clamp(4rem, 7vw, 7rem) 2rem;
+}
+
+/* Sans script, le décor reste disponible. Un lien direct l'affiche immédiatement. */
+@media (scripting: enabled) {
+  .club:not(.field-ready):not(:has(:target)) { background-image: none; }
 }
 
 .club .container {
