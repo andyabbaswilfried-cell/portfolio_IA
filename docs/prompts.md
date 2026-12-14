@@ -721,3 +721,136 @@ Aucun problème critique bloquant la navigation ou l’accès au contenu n’a �
 | Mineur | « PV » proche du chevron sur mobile | Évaluer un peu plus d’espace après le score à 320 px. | Sépare mieux la valeur de la commande. | Moins de place pour les noms longs. |
 
 **Limites et suite.** Comparer chaque changement approuvé séparément sur au moins trois navigations, idéalement avec un profil Chrome dédié sans extensions, en gardant les dimensions, le serveur et le réseau simulé identiques. Les économies en octets ne prédisent pas le LCP. Le profil de test actuel et les extensions peuvent influencer la performance. Aucun appareil physique, autre navigateur, lecteur d’écran ni test de terrain sur site déployé. Aucun nouvel essai du réglage système de réduction des mouvements ni du zoom pendant cet audit. Les scores automatiques ne certifient pas l’accessibilité complète. Aucun correctif, commit ou push effectué pendant l’audit.
+
+## 14 décembre 2026 · P03.5 — Étape 3.6, optimisation de l’option B
+
+### Prompt intégral
+
+```text
+## Validation
+
+Je valide l'option B : corriger les trois problèmes majeurs et les quatre problèmes mineurs identifiés lors de l'audit 3.5.
+
+## Objectif
+
+Améliorer les performances, la robustesse et la maintenabilité du portfolio sans dégrader son identité visuelle ni ses fonctionnalités.
+
+## Périmètre
+
+### Corrections majeures
+
+- M01 : optimiser l'image principale en WebP avec repli JPEG.
+- M02 : compresser et différer le chargement du terrain.
+- M03 : préparer une variante mobile optimisée du terrain.
+
+### Corrections mineures
+
+- m01 : ajouter un srcset au maillot.
+- m02 : renforcer la lecture des valeurs de PV.
+- m03 : mutualiser le polygone éclair.
+- m04 : améliorer l'espacement entre les PV et le chevron.
+
+## Méthodologie expérimentale
+
+Traite chaque amélioration indépendamment afin de pouvoir mesurer son impact.
+
+
+
+Pour chaque correction :
+
+1. Identifie la cause du problème.
+2. Formule une hypothèse d'amélioration.
+3. Définis le résultat attendu.
+4. Implémente la correction.
+5. Mesure son impact lorsque cela est pertinent.
+6. Vérifie l'absence de régression.
+7. Documente les résultats.
+8. Effectue un commit atomique.
+
+Ne considère pas une hypothèse comme confirmée sans preuve suffisante.
+
+
+
+Si une optimisation dégrade significativement le rendu graphique ou les performances, annule-la et propose une alternative.
+
+## Protocole Lighthouse
+
+- Utilise un environnement de test identique avant et après optimisation.
+- Désactive les extensions susceptibles de perturber les mesures.
+- Conserve les mêmes paramètres de simulation mobile.
+- Réalise au minimum trois audits avant et après la phase d'optimisation.
+- Compare les médianes plutôt que les meilleurs résultats isolés.
+- Présente également les résultats bruts.
+
+## Critères d'acceptation
+
+- Performance Lighthouse médiane supérieure ou égale à 95.
+- Accessibilité : 100.
+- Bonnes pratiques : 100.
+- SEO : 100.
+- LCP inférieur ou égal à 2,5 secondes.
+- CLS inférieur ou égal à 0,1.
+- Réduction mesurable du poids des ressources.
+- Aucune régression fonctionnelle.
+- Aucun débordement horizontal entre 320 et 1920 pixels.
+- Conservation de l'identité visuelle de Raimon.
+
+## Contraintes
+
+- Ne modifie pas les informations personnelles.
+- Conserve les niveaux actuels des compétences.
+- Préserve les illustrations originales pour la traçabilité.
+- N'ajoute aucune dépendance externe sans autorisation.
+- Ne procède pas à une refactorisation générale hors périmètre.
+- Ne commence pas l'étape 4.
+
+## Rapport final
+
+Présente un tableau comparatif contenant :
+
+- Les mesures avant et après optimisation.
+- Les gains absolus et relatifs.
+- Les hypothèses confirmées ou infirmées.
+- Les corrections réalisées.
+- Les tests réellement exécutés.
+- Les critères d'acceptation validés.
+- Les limites restantes.
+- Les identifiants des commits.
+
+Ajoute le prompt intégral, les éventuels prompts correctifs et les résultats au journal docs/prompts.md.
+
+
+
+Respecte la convention Conventional Commits.
+
+
+
+Ne réalise aucun push.
+
+
+
+Tu peux commencer.
+```
+
+### Plan expérimental
+
+La référence est le site du commit `430718c` (code identique à `5d60154`). Sept changements indépendants, un commit par changement avec contrôle ciblé. Mesurer les octets et la sélection des ressources pour les images, les cas acceptés ou rejetés pour les PV, les styles calculés et la disposition pour les modifications CSS. Seules les séries complètes avant et après permettent de comparer les scores de l’ensemble. Les résultats d’un changement isolé ne suffisent pas à lui attribuer une variation de LCP.
+
+### Référence avant correction et méthode d’encodage
+
+Lighthouse dans Chrome en navigation privée, sans extension personnelle visible ni avertissement d’extension. Trois essais de l’accueil sur le serveur de l’audit 3.5, à la racine sans ancre, sans cache ni compression HTTP. Navigation mobile, quatre catégories. Trois fois 96/100 en performance, trois autres scores à 100, LCP à 2,8 s et CLS nul. La session privée évite de modifier les paramètres du profil personnel.
+
+Conversions locales par l’encodeur WebP du navigateur, sans installation ni génération d’une nouvelle scène. Les JPEG sont conservés. Comparaison par décodage de chaque fichier et rapport signal sur bruit (PSNR) sur la luminance, par rapport aux pixels préparés avant encodage. Cette mesure ne garantit pas la qualité perçue.
+
+### M01 · Visuel principal
+
+L’image LCP pesait 157 681 octets en 1 056 px. Hypothèse : servir du WebP à dimensions identiques réduit le poids tout en gardant les trois visages et un repli JPEG. Le premier essai depuis le JPEG intermédiaire (qualité 0,82) donnait 139 970 octets. La variante retenue part du JPEG pleine résolution, qualité 0,74. `index.html` utilise `picture` et les mêmes règles de sélection. `css/hero.css` évite que l’enveloppe crée une cellule dans la grille.
+
+| Largeur | JPEG, octets | WebP, octets | PSNR, dB |
+| ---: | ---: | ---: | ---: |
+| 800 | 122 391 | 65 740 | 36,26 |
+| 1 056 | 157 681 | 110 208 | 36,41 |
+| 1 280 | 248 399 | 136 234 | 37,02 |
+| 1 746 | 517 517 | 213 586 | 37,66 |
+
+Gain confirmé de 30,1 % à 1 056 px. Chrome a décodé les quatre tailles dans des cadres de 320, 390, 768, 1 024 et 1 440 px. Avec la source WebP retirée dans deux copies de test à 390 et 1 440 px, le JPEG est sélectionné et décodé. Les trois visages sont visibles à l’inspection. Aucun effet isolé sur le LCP revendiqué.

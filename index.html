@@ -37,10 +37,15 @@
   </header>
   <main id="contenu">
     <section class="pitch" aria-labelledby="identite">
-      <img class="team" src="assets/images/club-raimon.jpg" width="1746" height="901"
-           srcset="assets/images/club-raimon-800.jpg 800w, assets/images/club-raimon-1056.jpg 1056w, assets/images/club-raimon-1280.jpg 1280w, assets/images/club-raimon.jpg 1746w"
-           sizes="(max-width: 34rem) 144vw, (max-width: 48rem) 49rem, 100vw"
-           fetchpriority="high" alt="Axel, Mark et Jude devant le collège Raimon.">
+      <picture>
+        <source type="image/webp"
+                srcset="assets/images/club-raimon-800.webp 800w, assets/images/club-raimon-1056.webp 1056w, assets/images/club-raimon-1280.webp 1280w, assets/images/club-raimon.webp 1746w"
+                sizes="(max-width: 34rem) 144vw, (max-width: 48rem) 49rem, 100vw">
+        <img class="team" src="assets/images/club-raimon.jpg" width="1746" height="901"
+             srcset="assets/images/club-raimon-800.jpg 800w, assets/images/club-raimon-1056.jpg 1056w, assets/images/club-raimon-1280.jpg 1280w, assets/images/club-raimon.jpg 1746w"
+             sizes="(max-width: 34rem) 144vw, (max-width: 48rem) 49rem, 100vw"
+             fetchpriority="high" alt="Axel, Mark et Jude devant le collège Raimon.">
+      </picture>
       <div class="intro">
         <h1 id="identite">
           <span class="player">Andy Abbas</span>

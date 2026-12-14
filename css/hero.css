@@ -9,6 +9,8 @@
   background: #64bfff;
 }
 
+.pitch picture { display: contents; }
+
 .team {
   position: absolute;
   z-index: -1;
