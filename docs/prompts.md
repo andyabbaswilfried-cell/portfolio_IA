@@ -203,3 +203,113 @@ Lighthouse signale une incidence des extensions Chrome sur les performances. Ces
 - Vérification visuelle sur ordinateur et dans des cadres de 320, 390 et 768 px. Menu ouvert à 320 px. Zoom Chrome à 200 % et 400 %, Tab, Échap, retour au zoom initial et Entrée vers Projets vérifiés avant le dernier ajustement de grille.
 - Contrôle des requêtes d’images sur le serveur, des références HTML, des identifiants, des ancres et de la syntaxe JavaScript des deux pages.
 - À vérifier séparément sur appareil physique, avec lecteur d’écran, sans JavaScript, avec réduction des mouvements et dans les autres navigateurs. Le score automatique ne certifie pas la conformité WCAG. Aucun déploiement effectué.
+
+## 14 décembre 2026 · Étape 3 — Conception de la fiche de joueur
+
+Étape 2.5 validée. Les trois propositions suivantes sont des images fixes. Le choix graphique et les données de compétences restent à confirmer.
+
+### Comparaison des maquettes
+
+| Maquette | Atout pour le portfolio | Point de vigilance |
+| --- | --- | --- |
+| [A · Carte de joueur et menu d’équipe](maquettes/profil-a-joueur.png) | Le maillot identifie le profil. Le menu laisse comparer les techniques d’un coup d’œil. | Sur mobile, empiler les panneaux et laisser les libellés passer sur deux lignes. |
+| [B · Dossier du capitaine](maquettes/profil-b-capitaine.png) | La formation et l’objectif se lisent en premier. La grille accepte facilement de nouvelles cartes. | Les illustrations occupent beaucoup de place et l’effet « fiche de joueur » est moins marqué. |
+| [C · Tableau tactique](maquettes/profil-c-tactique.png) | Le terrain permet d’explorer les techniques une par une. | La comparaison demande plusieurs actions. Prévoir une liste au clavier et sur petit écran. |
+
+**Recommandation proposée** — A conserve le décor de l’accueil et rend la formation, l’objectif et les compétences visibles ensemble sur ordinateur. Garder la sélection jaune pour une technique réellement ouverte.
+
+### Interaction envisagée pour A
+
+- Conserver l’ancre `#a-propos` et le retour en haut dans `index.html`. Placer la formation en cours, l’objectif et les intérêts dans la fiche. Seuls les savoir-faire confirmés iront dans « Compétences ».
+- Associer un symbole et un nom à chaque catégorie proposée, par exemple foudre pour les interfaces, feu pour le serveur et vent pour les outils. Ajuster les catégories aux technologies communiquées par Andy.
+- Afficher le nom de la technologie et un badge textuel d’autoévaluation. Trois repères possibles sont « Découverte », « Pratique guidée » et « Autonomie ». Laisser le niveau absent sans confirmation. Réserver les badges de progression à des étapes concrètes décrites par Andy.
+- Ouvrir un exemple d’utilisation avec `details` et `summary` uniquement si un exemple existe. Garder la technologie et son niveau visibles lorsque le détail est fermé. Permettre l’ouverture de plusieurs exemples à la fois.
+- Réutiliser les couleurs, le focus et `.container` de `css/base.css`, les bandeaux de `css/sections.css` et la grille responsive. Limiter le reflet à l’ouverture dans `css/animations.css` sous `prefers-reduced-motion: no-preference`. Le menu mobile existant reste indépendant de la fiche.
+
+### Demandes de l’utilisateur
+
+> Je valide l'étape 2.5. Passons à l'étape 3 : À propos et compétences — La fiche de joueur d'Andy Abbas.
+>
+> **Rôle**
+>
+> Agis comme un UI/UX designer spécialisé dans les interfaces gamifiées et un développeur front-end senior.
+>
+> **Objectif**
+>
+> Concevoir une section de présentation personnelle et une section de compétences inspirées des fiches de joueurs et des menus d'Inazuma Eleven, tout en conservant la crédibilité professionnelle du portfolio.
+>
+> **Informations personnelles**
+>
+> - Nom : Andy Abbas.
+> - Formation : Bachelor 1 Informatique à Ynov Bordeaux.
+> - Objectif professionnel : devenir développeur full-stack.
+> - Centres d'intérêt : développement web, algorithmique et architecture logicielle.
+>
+> **Direction artistique**
+>
+> - Conserver le nuancier et l'identité visuelle de Raimon.
+> - Présenter mon profil sous la forme d'une fiche de joueur.
+> - Représenter les compétences informatiques comme des techniques spéciales.
+> - S'inspirer des menus et des cartes de statistiques d'Inazuma Eleven.
+> - Maintenir un équilibre entre immersion et professionnalisme.
+>
+> **Gamification**
+>
+> Propose un système visuel comprenant :
+>
+> - Des catégories de compétences.
+> - Des niveaux de maîtrise.
+> - Des badges de progression.
+> - Des cartes de techniques spéciales associées aux technologies.
+> - Des animations légères lors de la découverte des compétences.
+>
+> N'invente aucun niveau de maîtrise, diplôme, projet ou accomplissement. Demande-moi les informations manquantes.
+>
+> **Contraintes techniques**
+>
+> - Utiliser uniquement HTML, CSS et JavaScript vanilla.
+> - Respecter l'architecture existante.
+> - Réutiliser les composants et variables CSS déjà disponibles.
+> - Préserver les performances et l'accessibilité.
+> - Garantir un affichage responsive.
+> - Ne pas introduire de dépendances externes.
+> - Ne pas dégrader les fonctionnalités existantes.
+>
+> **Méthodologie**
+>
+> 1. Analyser l'architecture et les composants existants.
+> 2. Me proposer trois concepts visuels distincts, accompagnés de maquettes.
+> 3. Comparer leurs avantages et leurs inconvénients.
+> 4. Recommander un concept en justifiant ce choix.
+> 5. Identifier les informations personnelles et techniques manquantes.
+> 6. Attendre ma validation avant toute modification du code.
+>
+> Après validation et implémentation, effectuer les tests nécessaires et documenter le processus dans le journal des prompts.
+>
+> Pour le moment, reste exclusivement dans la phase de conception.
+
+Consigne de reprise du projet
+
+> continuoons fait des commits à chaque fonctionnalité
+
+Prévoir un commit par fonctionnalité après validation, en séparant la fiche personnelle du menu des compétences.
+
+### Prompts des maquettes · ImageGen
+
+Chaque image associe le texte commun et sa variante, séparés par un retour à la ligne.
+
+**Texte commun**
+
+> Maquette UI fixe haute fidélité 16:10 de deux sections contiguës du portfolio web d’Andy Abbas. Capture plein cadre sans navigateur, sans navigation globale. Univers exact du collège Raimon de l’anime Inazuma Eleven original, écusson 雷, éclairs jaunes, bandeau bleu ciel biseauté et titre « À propos » en italique jaune à contour marine épais. Bleu #1254B5, marine #09265C, jaune #FFCE00. Lisibilité professionnelle, textes français courts en sans-serif. Afficher exactement « Andy Abbas », « Bachelor 1 Informatique », « Ynov Bordeaux », « Objectif », « Devenir développeur full-stack », « Centres d’intérêt », « Développement web », « Algorithmique », « Architecture logicielle ». Partie distincte « Compétences » avec sous-titre « Techniques spéciales ». Les compétences personnelles sont inconnues. Utiliser UNIQUEMENT des libellés de gabarit « Technologie », « À renseigner », « Maîtrise à préciser », badges vides. Aucun nom de technologie réelle, statistique, pourcentage, résultat, niveau attribué, portrait humain ou numéro de maillot. Aucun autre texte.
+
+> A. Carte de joueur et menu d’équipe. Ciel bleu, cumulus peints, collège Raimon et terrain en arrière-plan comme dans l’anime. Deux grands panneaux côte à côte. À gauche une seule carte verticale blanche de collection aux bordures bleues, avec comme illustration le dos d'un maillot jaune de Raimon à manches bleues, éclair au dos, puis identité et profil. À droite, immense menu marine de sélection des techniques spéciales, trois larges barres horizontales biseautées bleu roi, médaillons d’éléments illustrés façon anime (foudre, feu, vent), première ligne sélectionnée jaune. Badges de progression évidés.
+
+> B. Dossier du capitaine. Design éditorial clair, minimaliste et spacieux sur fond blanc nuancé bleu glacier. En haut, un grand bloc profil horizontal avec à gauche le nom en grande typographie marine et la formation, au centre l’objectif et les intérêts, à droite un magnifique dessin animé en cel-shading du bâtiment du collège Raimon et son éclair géant dans un cadre diagonal. En dessous trois cartes de techniques blanches alignées sur une rangée, chacune illustrée en haut par une bannière panoramique différente représentant un ballon de foot entouré d'une super-technique de l'anime (éclair d’or, tornade de feu, tourbillon de glace), dessous libellés contrastés et badge vide.
+
+> C. Tableau tactique du coach de Raimon. Interface bleu marine nocturne et lignes lumineuses cyan. Profil en colonne de gauche, blason sur un fanion jaune et bleu au-dessus du nom. À droite sous Compétences, très beau terrain de football à plat vu de dessus avec fines lignes bleues, trois pions circulaires d’éléments reliés par une trajectoire en pointillé jaune, chaque pion légendé Technologie. Un pion sélectionné est relié à un grand panneau de détail rectangulaire en bas à droite avec un ballon électrique en illustration, le libellé et un badge vide. Vraie interface web nette et élégante, pas de fausse 3D.
+
+### Vérifications de conception
+
+Les trois PNG ont été examinés et leurs empreintes SHA-256 comparées aux originaux. Seuls le journal et les maquettes sont ajoutés à cette étape. Les images ne sont pas chargées par le site.
+
+Après intégration, vérifier les ancres, la lecture à 320 px et au zoom, la navigation clavier, le fonctionnement sans JavaScript, la réduction des animations et le poids des ressources. Aucun test de l’interface de l’étape 3 n’a encore été réalisé.
