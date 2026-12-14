@@ -143,10 +143,10 @@
 
 .skills summary {
   display: grid;
-  grid-template-columns: auto 1fr auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
-  gap: clamp(.45rem, 1vw, 1rem);
-  padding: .65rem clamp(.5rem, 1.1vw, 1.2rem);
+  gap: .55rem clamp(.65rem, 1.5vw, 1.6rem);
+  padding: clamp(1rem, 1.5vw, 1.4rem) clamp(.8rem, 1.5vw, 1.4rem);
   background: var(--action-fill);
   border: 2px solid var(--sky);
   border-radius: 1.25rem .4rem;
@@ -156,8 +156,17 @@
 }
 
 .skills summary::-webkit-details-marker { display: none; }
+.skills summary::before {
+  content: "";
+  grid-row: 1 / 3;
+  width: clamp(2.4rem, 4vw, 4rem);
+  aspect-ratio: 1;
+  background: url("../assets/icons/coeur.svg") center / contain no-repeat;
+}
+
 .skills summary::after {
   content: "";
+  grid-area: 1 / 4 / 3;
   width: .55rem;
   height: .55rem;
   border: solid currentColor;
@@ -176,46 +185,25 @@
 .skills summary:focus-visible { outline-color: white; }
 .skills details p { padding: .9rem 1rem 1rem; line-height: 1.6; }
 
-.element {
-  width: clamp(3.75rem, 6vw, 5.75rem);
-  aspect-ratio: 1;
-  background: url("../assets/icons/techniques.svg") left center / 400% 100% no-repeat;
-}
-.wind { background-position: 33.333% center; }
-.lightning { background-position: 66.667% center; }
-.fire { background-position: right center; }
-
 .tech-name { font: italic 900 clamp(1.25rem, 2.1vw, 2rem)/1.2 var(--display-font); }
-.tech-name span {
-  display: block;
-  width: fit-content;
-  margin-top: .25rem;
-  padding: .12em 1em .18em .55em;
-  font: italic 700 clamp(1rem, 1.3vw, 1.2rem)/1.25 "Segoe UI", system-ui, sans-serif;
-  color: var(--navy);
-  background: linear-gradient(105deg, var(--paper), var(--sky));
-  clip-path: polygon(.4em 0,100% 0,calc(100% - .4em) 100%,0 100%);
-}
-
 .level {
-  display: grid;
-  justify-items: center;
-  gap: .25rem;
-  font: italic 900 1.2rem/1.2 var(--display-font);
+  font: italic 900 clamp(1rem, 1.45vw, 1.35rem)/1.2 var(--display-font);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-/* La même silhouette se répète trois fois, y compris pour les demi-points. */
-.shields {
-  display: block;
-  width: 3.75em;
-  height: 1.25em;
-  background: linear-gradient(to right, var(--yellow) var(--fill), #82a2c6 var(--fill));
-  /* Le masque intégré fonctionne aussi à l’ouverture directe de index.html. */
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1L22 4V12Q22 18 12 23Q2 18 2 12V4Z'/%3E%3C/svg%3E") left center / 33.333% 100% repeat-x;
-}
-.skills details[open] .shields, .skills summary:focus-visible .shields {
-  background: linear-gradient(to right, var(--navy) var(--fill), var(--paper) var(--fill));
+/* Les deux séparations marquent 1 et 2 PV, sans arrondir les demi-points. */
+.health-bar {
+  grid-area: 2 / 2 / 3 / 4;
+  height: clamp(1rem, 1.5vw, 1.45rem);
+  border: 3px solid #04183a;
+  border-radius: .3rem;
+  transform: skew(-12deg);
+  background:
+    linear-gradient(to right, transparent calc(100% - 3px), #04183a 0) 1px 0 / calc(100% / 3) 100%,
+    linear-gradient(#cbffac, #70f75b 42%, #19bf5a 45%, #12a555) left / var(--fill) 100% no-repeat,
+    #223a62;
+  box-shadow: 0 0 0 1px var(--ice);
 }
 
 @media (min-width: 62rem) {
@@ -229,16 +217,19 @@
 }
 
 @media (max-width: 35rem) {
-  .skills summary { grid-template-columns: auto 1fr auto; gap: .4rem; }
-  .element { grid-row: 1 / 3; width: clamp(2.35rem, 12vw, 3.5rem); }
-  .tech-name span { padding-inline: .35em; clip-path: none; }
-  .level { grid-area: 2 / 2; display: flex; align-items: center; gap: .6rem; font-size: 1rem; }
-  .skills summary::after { grid-area: 1 / 3 / 3; }
+  .skills summary { gap: .55rem .4rem; padding-inline: .6rem; }
+  .skills summary::before { width: 1.6rem; grid-row: 1; }
+  .skills summary::after { grid-row: 1; }
+  .health-bar { grid-column: 1 / -1; }
 }
 
 @media (max-width: 24rem) {
   .club-heading::after { display: none; }
   .club-heading { font-size: 1.43rem; }
   .profile h3 { font-size: 1.45em; }
+  .skills summary::before { display: none; }
+  .skills summary { grid-template-columns: 1fr auto auto; }
+  .skills summary::after { grid-column: 3; }
+  .tech-name { font-size: 1.1rem; }
   .skills .scale { display: grid; text-align: left; }
 }
