@@ -1101,3 +1101,215 @@ Chaque planche PNG de 1 640 × 900 px juxtapose une vue large de 1 130 px et une
 Lecture du dépôt et de sa configuration Git, inspection des trois planches aux deux formats et vérification de leurs dimensions et de leur enregistrement. Aucun code applicatif généré ou modifié. Les maquettes ne sont pas interactives. Aucun test de carrousel, d’accessibilité ou de performance effectué à cette étape. Les derniers résultats 99/100 en performance, 100 dans les trois autres catégories, LCP 2,1 s et CLS nul concernent la carte Vent avant l’ajout des TP par technologie. Répéter la référence avant intégration.
 
 À confirmer par Andy avant toute réalisation, la direction retenue, les projets et leur ordre, les catégories et statuts, les descriptions, les technologies réellement utilisées, les difficultés rencontrées, les illustrations disponibles et les liens publics éventuels. Pour le portfolio, confirmer « Web », « En cours » et la visibilité souhaitée du dépôt.
+
+## Étape 4 · Affiche de match avec coachs · 15 décembre 2026
+
+### Prompt intégral de la pièce jointe
+
+```text
+## Validation artistique
+
+Je valide la maquette A — Affiche de match.
+
+Conserve l'identité visuelle d'Inazuma Eleven et la cohérence graphique avec la fiche de joueur existante.
+
+Je souhaite remplacer les statistiques GP et TP des projets par un système de coachs représentant les personnes qui m'ont accompagné pendant leur réalisation.
+
+## Projets sélectionnés
+
+### Projet 1 — Character Counter
+
+- Technologies : HTML, CSS, JavaScript.
+- Catégorie : Frontend.
+- Description : compteur interactif de caractères avec mise à jour en temps réel, réinitialisation et indication visuelle du dépassement de la limite.
+- GitHub : https://github.com/andyabbaswilfried-cell/Character-Counter
+- Coach : silhouette grisée.
+- Description du coach : « Projet réalisé en autonomie, sans accompagnement d'un coach. »
+
+### Projet 2 — Random Quote Generator
+
+- Technologies : HTML, CSS, JavaScript.
+- Catégorie : Frontend.
+- Description : application permettant de générer aléatoirement des citations accompagnées du nom de leur auteur.
+- GitHub : https://github.com/andyabbaswilfried-cell/Random-Quote-Generator
+- Coach : silhouette grisée.
+- Description du coach : « Projet réalisé en autonomie, sans accompagnement d'un coach. »
+
+### Projet 3 — Smash DataDex
+
+- Technologies : Go, HTML, CSS.
+- Catégorie : Projet scolaire.
+- Description : application web exploitant une API autour de l'univers Super Smash Bros.
+- Coach : Maxime.
+
+Direction artistique du coach :
+
+- Inspiré de Mark Evans dans Inazuma Eleven.
+- Jeune homme à la peau claire.
+- Cheveux noirs.
+- Style graphique anime cohérent avec le portfolio.
+- Afficher uniquement le nom Maxime.
+
+Description affichée au clic :
+
+« Mentor des B1 informatique. »
+
+### Projet 4 — GameFinder
+
+- Technologies : Node.js, Express, HTML, CSS, JavaScript, API REST.
+- Catégorie : Projet scolaire / Backend.
+- Description : application permettant de rechercher des jeux vidéo selon différents critères, notamment le budget et les évaluations.
+- GitHub : https://github.com/andyabbaswilfried-cell/game_finder_IA
+- Coach : Timothé Trinchet.
+
+Direction artistique du coach :
+
+- Jeune homme chauve.
+- Costume élégant.
+- Style graphique anime inspiré de l'univers Inazuma Eleven.
+- Apparence professionnelle et sympathique.
+
+Description humoristique affichée au clic :
+
+« Un jeune millionnaire passant son temps à aider ses élèves. »
+
+Présente cette description comme une caractérisation humoristique du personnage gamifié, et non comme une information financière vérifiée.
+
+## Système de coachs
+
+Chaque carte de projet doit intégrer un emplacement dédié au coach.
+
+Lorsqu'un utilisateur clique sur son portrait :
+
+- Afficher son nom.
+- Afficher sa description.
+- Utiliser une animation légère.
+- Conserver une présentation cohérente avec les menus d'Inazuma Eleven.
+- Permettre la fermeture au clavier et à la souris.
+
+Pour les projets réalisés en autonomie :
+
+- Afficher une silhouette grisée.
+- Indiquer « Aucun coach ».
+- Ne pas inventer de personnage ou de mentor.
+
+Les portraits doivent être des illustrations stylisées, et non des représentations photographiques prétendument fidèles aux personnes réelles.
+
+## Carrousel
+
+- Intégrer les quatre projets sélectionnés.
+- Afficher le projet actif et sa fiche détaillée.
+- Ajouter des flèches de navigation.
+- Afficher un indicateur de position.
+- Permettre la navigation au clavier et par balayage tactile.
+- Synchroniser les informations du coach avec le projet sélectionné.
+- Garantir une expérience adaptée aux écrans mobiles.
+
+## Filtrage
+
+Prévoir les catégories suivantes :
+
+- Tous
+- Frontend
+- Backend
+- Projets scolaires
+
+Un projet peut appartenir à plusieurs catégories.
+
+Lorsqu'un filtre est sélectionné, actualiser le carrousel, son compteur et les informations du coach.
+
+Prévoir également un état vide si aucun projet ne correspond au filtre.
+
+## Contraintes
+
+- Aucun GP ni TP sur les cartes de projets.
+- Préserver les GP, TP et PV de la fiche de joueur et des compétences.
+- Centraliser les données des projets et des coachs.
+- Ne pas inventer de liens GitHub, de statuts ou de fonctionnalités.
+- Demander confirmation pour les informations manquantes.
+- Optimiser les illustrations générées.
+- Préserver l'accessibilité et les performances existantes.
+- Ne pas ajouter de dépendances externes inutiles.
+
+## Plan d'implémentation
+
+Découpe le développement en cinq phases :
+
+1. Structure et design des cartes de projets.
+2. Implémentation du carrousel.
+3. Implémentation du système de coachs.
+4. Implémentation du filtrage.
+5. Tests, optimisation et documentation.
+
+Effectue un commit atomique après chaque fonctionnalité indépendante, testée et validée.
+
+## Critères d'acceptation
+
+- Les quatre projets sont accessibles.
+- Les portraits et descriptions des coachs correspondent aux projets associés.
+- Les projets autonomes affichent une silhouette grisée.
+- Les liens GitHub fournis sont correctement intégrés.
+- Le carrousel et les filtres fonctionnent conjointement.
+- La navigation au clavier est opérationnelle.
+- Aucun débordement horizontal entre 320 et 1920 pixels.
+- Aucune erreur JavaScript détectée.
+- Aucune régression sur les sections précédentes.
+- Performance Lighthouse médiane supérieure ou égale à 95.
+
+## Documentation
+
+Enregistre le prompt intégral dans docs/prompts.md.
+
+Documente les prompts de génération des illustrations, les décisions techniques, les tests réellement exécutés, les résultats et les commits associés.
+
+Avant l'implémentation, présente-moi une maquette actualisée intégrant les coachs et attends ma validation.
+
+Ne réalise aucun push.
+```
+
+### Validation et périmètre
+
+Le choix de l’affiche A issue du commit `072adc0` est confirmé. La nouvelle maquette des coachs attend une validation distincte. Seuls les documents de conception ont été produits.
+
+- [Affiche avec coachs, ordinateur et mobile](maquettes/projets-a-coachs.png). GameFinder est le quatrième projet sur quatre dans « Tous ». Smash DataDex est le premier des deux résultats scolaires. « Match 03 » désigne son numéro dans la liste complète.
+- [Les quatre fiches et l’état vide](maquettes/projets-a-fiches.png). Ce comparatif juxtapose plusieurs états du futur carrousel. Sur la page, une seule fiche sera active.
+- [Portraits stylisés des deux coachs](maquettes/portraits-coachs.webp). Maxime à gauche et Timothé Trinchet à droite. Ces interprétations graphiques s’appuient uniquement sur les indications textuelles. Les deux projets autonomes utilisent un même pictogramme vectoriel gris, dessiné à partir de formes simples.
+
+### Prompt de génération des portraits
+
+Outil intégré ImageGen, une génération commune pour harmoniser le trait, la lumière et le cadrage. Aucun portrait photographique de référence et aucun prompt correctif.
+
+```text
+Use case: stylized-concept. A two-portrait illustration sheet for a French gamified student portfolio. Wide 2:1 landscape canvas divided into two perfectly equal square panels touching edge to edge, no gutters. Exactly two different original friendly adult mentors, one per panel. Each needs to work as its own square avatar, including inside a circular crop. Center each face at the exact center of its half. Keep the entire heads and all hair inside the frame with a little breathing room overhead, show shoulders and the top of the chest. Strong readable silhouettes even at thumbnail size. Left half: Maxime, a light-skinned young adult male football mentor with rich black spiky, slightly tousled hair, expressive warm brown eyes and a bright encouraging open-mouthed smile, energetic determined team captain vibe inspired by Mark Evans, original character design. Royal blue sports jacket with yellow and white trim and a raised collar. No headband. Right half: Timothé, a young adult man with a completely smooth bald head, clean shaven, kind bright eyes, expressive eyebrows and an approachable confident friendly smile. Elegant tailored midnight blue suit, white dress shirt and a golden tie. Both look toward viewer with very slight inward 3/4 turns. Authentic hand drawn early 2000s Japanese football anime look reminiscent of Inazuma Eleven, clean ink contours, simple bold 2-tone cel shading, rich bright colors, bright catchlights. Cohesive light blue sky backgrounds with a few soft white clouds and subtle diagonal white speed lines. No lettering, no typography, no labels or frames, no logos, no money imagery, no other people. They are fictionalized stylizations based on text, not likenesses of real people. No photorealism.
+```
+
+### Décisions de conception à valider
+
+Le terrain, le ballon, l’écusson et les couleurs proviennent du dépôt. Le bandeau du ballon sert d’illustration commune en attendant d’éventuels visuels propres aux projets. Les trois boutons GitHub correspondent aux trois adresses fournies. Le lien de Smash DataDex, les statuts, les difficultés et les démos restent absents tant que les données ne sont pas confirmées. Proposition pour conserver les fonctions existantes, regrouper les accès au nuancier et au journal sous le carrousel, hors du décompte des quatre projets.
+
+| Projet | Filtres en plus de « Tous » | Coach | GitHub dans la maquette |
+| --- | --- | --- | --- |
+| Character Counter | Frontend | Aucun coach | Oui |
+| Random Quote Generator | Frontend | Aucun coach | Oui |
+| Smash DataDex | Projets scolaires | Maxime | Aucun lien fourni |
+| GameFinder | Backend, Projets scolaires | Timothé Trinchet | Oui |
+
+Le panneau coach s’ouvrirait dans la carte via son portrait ou son libellé, sans masquer le projet. Fermeture par le même bouton, la croix ou Échap. Prévoir le retour du focus, l’annonce de l’état ouvert ou fermé et une transition courte désactivable avec la préférence de réduction des mouvements. Le texte humoristique de Timothé est précédé d’une mention explicite. Le changement de projet refermerait le panneau précédent. Les projets n’affichent aucun GP ni TP. Les statistiques personnelles et les compétences restent intactes.
+
+### Cinq phases prévues après validation
+
+| Phase | Objet du commit envisagé | Vérifications à réaliser |
+| --- | --- | --- |
+| 1 | `feat: build responsive match posters for four projects` | Données des quatre projets centralisées, illustrations, liens, ancres, accès sans JavaScript et ressources du portfolio. |
+| 2 | `feat: add keyboard and touch project carousel` | Flèches, compteur, commandes au clavier, balayage et défilement vertical. |
+| 3 | `feat: add accessible coach panels to project cards` | Références à des fiches de coach partagées, silhouette, descriptions, fermeture, focus et réduction du mouvement. |
+| 4 | `feat: filter matches by project category` | Tous 4, Frontend 2, Backend 1, Projets scolaires 2. Contrôler le projet actif, le compteur, le coach et un état sans résultat dans un test isolé. |
+| 5 | `test: verify project navigation and performance` et journal de validation | Régressions, clavier, tactile, erreurs, largeurs de 320 à 1 920 px, audits Lighthouse mobiles comparables avant et après. Séparer chaque optimisation indépendante et la documentation. |
+
+### Vérifications réellement effectuées
+
+Composition et inspection visuelle des deux planches PNG de 1 640 × 900 px, dont deux vues dessinées à 1 130 et 390 px. Contrôle de la correspondance des noms, des descriptions, des catégories, des portraits, des trois emplacements GitHub et de l’état vide. Vérification des dimensions et relecture des fichiers après enregistrement.
+
+Le PNG de génération mesure 1 774 × 887 px et pèse 1 872 988 octets. L’export WebP de présentation mesure 1 024 × 512 px et pèse 74 072 octets, qualité 0,90 dans Chrome. La réduction de 96,0 % combine changement de format et réduction des dimensions. Inspection visuelle du WebP effectuée. Les maquettes restent dans la documentation et ne sont pas chargées par le site.
+
+Aucun test interactif ou Lighthouse pour cette étape de conception. Les liens ne sont pas cliquables dans les PNG. Les vues dessinées ne prouvent ni le fonctionnement du futur carrousel ni l’absence de débordement en production. Les cinq phases restent en attente.
