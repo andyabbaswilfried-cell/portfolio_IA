@@ -919,3 +919,37 @@ Lighthouse 13.6.0 dans Chrome privé, navigation mobile Moto G Power et 4G lente
 La médiane passe de 96 à 99 (+3 points, +3,1 %). Le LCP médian baisse de 2,8 à 2,1 s (−0,7 s, −25 %). Toutes les autres médianes sont stables. Le premier essai après correction est conservé, avec 260 ms de blocage dont la cause n’a pas été isolée. Les seuils demandés sont atteints en médiane. Le gain de LCP est observé pour l’ensemble des changements, sans attribution à une correction isolée.
 
 Inventaire comparable sur mobile, un exemplaire de chaque fichier, hors en-têtes HTTP. HTML, six CSS, deux scripts, deux SVG, équipe 1 056 px, frappe 768 px, maillot et terrain mobile. La somme passe de 597 406 à 321 029 octets après affichage de la fiche (−276 377, −46,3 %). Sans le terrain différé, le lot optimisé pèse 230 535 octets. Ces sommes décrivent les fichiers sélectionnés et non une capture de trafic. Les requêtes réelles varient selon le cache, la fenêtre et la densité. Les JPEG, PNG et SVG d’origine restent dans Git.
+
+## Fiche de joueur · Élément Vent · 15 décembre 2026
+
+### Prompt complémentaire intégral
+
+```text
+respecte ce format pour les cartes joueurs avec  tp 40 par exemple et gp et mets moi élémentvent
+```
+
+La capture fournie montre le portrait à gauche, avec GP au-dessus de deux jauges et TP en dessous. À la question sur la valeur de GP, la réponse a été « GP 50 ».
+
+### Mise en œuvre et contrôles
+
+Le prompt associe une référence visuelle, deux valeurs explicites et une clarification ciblée. Dans `index.html` et `css/profile.css`, le maillot existant occupe la place du portrait et un badge Vent avec pictogramme vectoriel indique l’élément. Les jauges affichent GP 50 en rouge et TP 40 en vert. La longueur relative de TP est de 40/50, soit 80 % de celle de GP. Ces points de jeu sont indépendants des autoévaluations en PV. Les valeurs sont du texte HTML, les jauges sont décoratives. Aucune nouvelle dépendance ni requête d’illustration.
+
+Contrôle visuel à 320, 390 et 1 440 px. Flocage, nom, symbole et deux valeurs visibles. Les barres de compétences mesurent toujours 217, 279 et 549 px respectivement. Le maillot occupe désormais 101 × 116, 128 × 116 et 173 × 154 px dans ces cadres. Chrome a décodé la variante 360 à 320, 390, 768, 992 et 1 440 px dans les cadres de test. À 390 px, vérification du JPEG en retirant les sources dans une copie, puis contrôle sans scripts en cadre isolé. Le terrain reste disponible.
+
+Banc local dans Chrome, hauteur 832 px, chaque largeur entière de 320 à 1 920 incluse. Accueil avec volets fermés puis ouverts, nuancier, chacun avec et sans scripts. **9 606 mesures, aucun débordement horizontal, aucune collision entre nom et note, aucune erreur captée.** Vérifications des valeurs GP, TP, Vent, des quatre notes, des remplissages avec scripts, des volets natifs, du menu, des ancres, des cibles ARIA, des titres et du nuancier. Les trois scripts passent l’analyse syntaxique dans Node avec `vm.Script`. Les 19 tests isolés des PV passent, les 86 références locales vérifiées sont valides.
+
+Clavier vérifié sur les pages réelles après un premier parcours ayant abouti au nuancier au lieu de la fiche. En repartant de l’accueil et en vérifiant le focus, Tab puis Entrée ouvrent le menu, Échap le ferme depuis un lien. Accès à « À propos », aux compétences, ouverture de HTML par Entrée, fermeture par Espace, retour en haut, projets et palette vérifiés. L’arbre d’accessibilité de Chrome expose « Élément », « Vent », « Points de jeu », GP 50 et TP 40.
+
+### Série supplémentaire sur la carte finale
+
+Même profil mobile Lighthouse que pour l’option B. Cette série reste séparée afin de distinguer l’évolution graphique de l’optimisation.
+
+| Heure de Paris | Performance | Accessibilité | Bonnes pratiques | SEO | FCP (s) | LCP (s) | Blocage (ms) | CLS | Speed Index (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 9 h 17 min 32 | 99 | 100 | 100 | 100 | 1,2 | 2,1 | 0 | 0 | 1,2 |
+| 9 h 18 min 06 | 99 | 100 | 100 | 100 | 1,2 | 2,1 | 0 | 0 | 1,2 |
+| 9 h 18 min 16 | 99 | 100 | 100 | 100 | 1,2 | 2,1 | 0 | 0 | 1,2 |
+
+Médianes identiques à chaque ligne. Les scores, le LCP, le CLS et le temps de blocage restent stables par rapport à la série optimisée. FCP et Speed Index augmentent de 0,1 s (+9,1 % sur les valeurs arrondies). Ces trois essais ne permettent pas d’en établir la cause. Les seuils demandés restent respectés.
+
+Les trois navigations mobiles ont sélectionné l’équipe 1 056 px et le maillot 360 px. Le lot comparable avec terrain pèse 294 855 octets, soit 302 551 octets de moins que la référence (−50,6 %). Le HTML et le CSS supplémentaires représentent 2 496 octets par rapport à l’option B, compensés dans cette simulation par le maillot plus petit (−28 670 octets). Aucun essai sur appareil physique, autre navigateur, lecteur d’écran ou hébergement de production. Aucun autre prompt correctif reçu.

@@ -84,13 +84,25 @@
             <img src="assets/icons/raimon.svg" width="110" height="110" alt="">
             <span class="electric">À propos</span>
           </h2>
-          <picture>
-            <source type="image/webp"
-                    srcset="assets/images/maillot-andy-abbas-360.webp 360w, assets/images/maillot-andy-abbas-540.webp 540w, assets/images/maillot-andy-abbas-880.webp 880w"
-                    sizes="auto, (min-width: 62rem) min(29vw, 26rem), min(82vw, 32rem)">
-            <img class="jersey" src="assets/images/maillot-andy-abbas.jpg" width="880" height="399" loading="lazy" alt="">
-          </picture>
-          <h3>Andy Abbas</h3>
+          <div class="player-card">
+            <picture>
+              <source type="image/webp"
+                      srcset="assets/images/maillot-andy-abbas-360.webp 360w, assets/images/maillot-andy-abbas-540.webp 540w, assets/images/maillot-andy-abbas-880.webp 880w"
+                      sizes="auto, (min-width: 62rem) min(14vw, 12rem), min(38vw, 14rem)">
+              <img class="jersey" src="assets/images/maillot-andy-abbas.jpg" width="880" height="399" loading="lazy" alt="">
+            </picture>
+            <h3>Andy Abbas</h3>
+            <span class="wind">
+              <svg aria-hidden="true" viewBox="0 0 32 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                <path d="M4 8h10a3 3 0 1 0-3-3M2 13h23a4 4 0 1 0-4-4M6 18h11a3 3 0 1 1-3 3"/>
+              </svg>
+              <span class="sr-only">Élément </span>Vent
+            </span>
+            <div class="points" role="group" aria-label="Points de jeu">
+              <span class="gp">GP <strong>50</strong></span>
+              <span class="tp">TP <strong>40</strong></span>
+            </div>
+          </div>
           <p class="course">Bachelor 1 Informatique<br>Ynov Bordeaux</p>
           <h4>Objectif</h4>
           <p>Devenir développeur full-stack</p>
