@@ -888,3 +888,7 @@ Test isolé du script avec Node, `vm` et un DOM simulé. **15/19 avant, 19/19 ap
 ### m03 · Tracé de l’éclair
 
 Deux polygones identiques risquaient de diverger. Objectif atteint, une définition `--bolt-shape` dans `css/base.css` conserve les sept points d’origine, avec deux utilisations dans `css/hero.css` et `css/profile.css`. Le nombre de définitions passe de deux à une. Chrome renvoie des `clip-path` identiques et différents de `none` pour le bouton et les puces à 320, 390, 768 et 1 440 px ainsi qu’à 390 px sans scripts, avant et après. Il s’agit d’un gain de maintenance.
+
+### m04 · Espace devant le chevron
+
+À 320 px, la grille laissait 6,4 px devant la flèche. Pour viser 12 px sans éloigner les autres colonnes, ajout de 0,35 rem de marge à gauche du seul chevron jusqu’à 35 rem dans `css/profile.css`. Dans Chrome, somme de l’espacement de grille et de la marge calculée avant rotation de la flèche, 12 px à 320, 375, 384, 385, 390 et 560 px, puis 10,4 px à 561 px. Aucun chevauchement nom/note ni dépassement de page dans les onze scénarios, incluant 768, 992, 1 440 px et une copie sans les scripts à 390 px. Gain mesuré de 5,6 px (+87,5 %). La perception de la lisibilité reste subjective.

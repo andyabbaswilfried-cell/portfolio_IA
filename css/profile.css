@@ -228,7 +228,7 @@
 @media (max-width: 35rem) {
   .skills summary { gap: .55rem .4rem; padding-inline: .6rem; }
   .skills summary::before { width: 1.6rem; grid-row: 1; }
-  .skills summary::after { grid-row: 1; }
+  .skills summary::after { grid-row: 1; margin-left: .35rem; }
   .health-bar { grid-column: 1 / -1; }
 }
 
