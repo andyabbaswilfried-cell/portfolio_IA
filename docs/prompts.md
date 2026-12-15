@@ -973,3 +973,131 @@ Précision demandée sur la valeur manquante pour Python. Réponse de l’utilis
 Le prompt associe des exemples chiffrés à chaque technologie. Dans `index.html`, chaque résumé affiche un badge de points de technique à côté du nom. HTML reçoit 20 TP, CSS 30 TP, JavaScript 40 TP et Python 30 TP. Les PV restent indépendants et les 40 TP de la carte Vent sont conservés. Dans `css/profile.css`, les badges reprennent le vert de la carte et passent sous le nom jusqu’à 30 rem pour dégager la note et le chevron. Aucun script supplémentaire.
 
 Dans Chrome, contrôle visuel à 320, 390 et 1 440 px. Les quatre intitulés accessibles contiennent le nom, les TP et les PV. Test local à 21 largeurs de 320 à 1 920 px, volets ouverts et fermés, avec et sans scripts. Les 84 configurations passent sans débordement horizontal ni collision nom/note détectés. Les valeurs des TP, les PV et le remplissage des jauges avec scripts sont conformes. Aucun nouvel audit Lighthouse pour cet ajout.
+
+## Étape 4 · Conception de la section Projets · 15 décembre 2026
+
+### Prompt intégral
+
+```text
+## Contexte
+
+Les étapes 3 et 3.6 sont terminées. La fiche de joueur, les statistiques GP et TP ainsi que les compétences gamifiées sont intégrées et optimisées.
+
+
+
+Nous passons à la conception de la section Projets.
+
+## Objectif
+
+Concevoir une section Projets immersive, inspirée des interfaces de sélection de matchs d'Inazuma Eleven, intégrant un carrousel interactif et un système de filtrage par catégorie.
+
+## Exigences fonctionnelles
+
+Chaque carte de projet devra pouvoir afficher :
+
+- Le nom du projet.
+- Une illustration.
+- Une description.
+- Les technologies utilisées.
+- La catégorie du projet.
+- Son statut d'avancement.
+- Les difficultés techniques rencontrées.
+- Un lien GitHub, si disponible.
+- Un lien vers une démonstration, si disponible.
+
+Le carrousel devra permettre une navigation à la souris, au clavier et sur écran tactile.
+
+
+
+Le système de filtrage devra fonctionner conjointement avec le carrousel.
+
+## Phase de conception
+
+Avant toute implémentation :
+
+1. Analyse l'architecture et l'identité visuelle existantes.
+2. Identifie les composants réutilisables.
+3. Propose trois directions artistiques réellement distinctes.
+4. Génère une maquette visuelle pour chacune.
+5. Compare leurs avantages et inconvénients.
+6. Recommande une direction en justifiant ton choix.
+7. Demande-moi les informations nécessaires concernant mes projets.
+8. Attends ma validation.
+
+## Contraintes
+
+- Préserver l'identité visuelle de Raimon.
+- Ne pas inventer de projets ou de caractéristiques techniques.
+- Conserver les fonctionnalités existantes.
+- Privilégier JavaScript Vanilla.
+- Garantir l'accessibilité et le responsive design.
+- Éviter les dépendances externes inutiles.
+- Centraliser les données des projets pour faciliter leur maintenance.
+- Préserver les performances obtenues lors de l'étape 3.6.
+
+## Versionnement et documentation
+
+Documente intégralement ce prompt dans docs/prompts.md.
+
+
+
+Prévois un commit atomique pour chaque fonctionnalité indépendante.
+
+
+
+Ne génère pas encore le code applicatif.
+
+
+
+Ne réalise aucun push.
+```
+
+### Périmètre de la conception
+
+Le prompt sépare la conception de la réalisation. Les trois propositions utilisent les mêmes contenus pour comparer les mises en page. Les valeurs à confirmer restent distinctes des données du dépôt. Aucune option n’est validée à ce stade.
+
+L’accueil est statique et fonctionne sans compilation. Dans [index.html](../index.html), la navigation et « Voir mes projets » pointent vers `#projets`, qui précède la fiche de joueur. La seule fiche documentée est « Portfolio Inazuma Eleven ». Elle conserve [la démonstration de la palette](../palette.html) et le téléchargement du journal. Les technologies HTML, CSS et JavaScript sont attestées par les fichiers. Le défi de compression des illustrations est documenté à l’étape 3.6. La catégorie « Web » et le statut « En cours » sont des propositions à confirmer. Le bouton GitHub représente le dépôt configuré dans Git. Son accès public reste à confirmer avant publication. Aucune adresse de démonstration externe n’a été supposée.
+
+| Ressource | Réutilisation envisagée |
+| --- | --- |
+| `css/base.css` | Conteneur, focus visible, couleurs bleu nuit, ciel et jaune, polices locales et dégradés. |
+| `css/sections.css` et `css/hero.css` | Bandeau `.banner`, ruban, titre `.electric`, grille `.project`, liens `.resources` et boutons `.strike`. |
+| `css/profile.css` et `css/animations.css` | Inspiration des cadres de la fiche, des badges et des volets natifs. Respect de la réduction des mouvements. |
+| `js/navigation.js` | Conserver le menu et son traitement d’Échap. Limiter les raccourcis du carrousel à sa zone de navigation. |
+| Illustrations locales | Ballon de `frappe-raimon`, écusson `raimon.svg` et terrain de la fiche. Éviter un nouveau téléchargement du terrain avant son apparition. |
+
+### Comparaison des directions
+
+Chaque planche PNG de 1 640 × 900 px juxtapose une vue large de 1 130 px et une vue mobile de 390 px. Les dessins sont des compositions vectorielles statiques exportées avec les visuels locaux. Les flèches grisées illustrent la sélection unique. Les filtres « Tous » et « Web » indiquent leur place future. En production, masquer les filtres sans effet quand une seule catégorie existe.
+
+| Maquette | Sélection de match | Avantage | Limite |
+| --- | --- | --- | --- |
+| [A · Affiche de match](maquettes/projets-a-affiche.png) | Une grande affiche au premier plan, sur le terrain de Raimon. Les commandes changent la fiche entière. | Très proche de l’accueil, lecture immédiate du projet et de ses liens, même avec une seule fiche. | Les autres projets sont moins visibles. Le fond demande de surveiller le chargement du terrain et le contraste du titre. |
+| [B · Tableau tactique](maquettes/projets-b-tactique.png) | Des repères de match sur un terrain sélectionnent la fiche voisine. Sur mobile, une bande compacte précède la fiche. | Évoque directement le choix d’un match et permet un accès direct par repère. | Le terrain prend de la place. Des noms accessibles et une navigation linéaire équivalente sont indispensables. |
+| [C · Billet de match](maquettes/projets-c-billet.png) | Un billet détachable présente le détail. Une rangée de miniatures permet de choisir le billet actif. | Information technique très lisible et accès direct à une autre réalisation. | Plus de commandes sur petit écran, moindre présence du stade et de l’illustration principale. |
+
+**Recommandation proposée à Andy.** L’affiche A met en valeur le seul projet actuellement documenté et réutilise le bandeau et les boutons de l’accueil. Garder les filtres à une place stable au-dessus des contenus changeants et autoriser les titres longs à passer sur plusieurs lignes. Le choix reste ouvert.
+
+### Comportement proposé après validation
+
+- Centraliser les projets dans une liste d’articles HTML de `#projets`, avec un identifiant stable par projet. Le nom, l’image et son alternative, la description, les technologies, la catégorie, le statut, les difficultés et les liens ne seront saisis qu’une fois. Déduire les filtres des catégories existantes. Sans scripts, tous les articles et leurs liens resteront accessibles. Cette solution permet de conserver l’ouverture locale de `index.html`.
+- Ajouter les contrôles avec JavaScript natif. Un filtre sélectionne un sous-ensemble dans l’ordre des fiches. Garder le projet courant s’il correspond encore, sinon sélectionner le premier résultat. Mettre à jour le compteur et annoncer le changement sans déplacer le focus du filtre. Une seule fiche rend les deux flèches inactives. Aucun résultat affiche un message et une commande « Tous ». Ne jamais afficher de lien vide.
+- Prévoir de vrais boutons nommés « Projet précédent » et « Projet suivant », un indicateur du filtre actif en plus de la couleur et un compteur annoncé poliment. Tab, Entrée et Espace restent utilisables. Les flèches gauche et droite agissent lorsque le focus est sur les commandes de navigation. Aucun défilement automatique. Le balayage horizontal complète les boutons tactiles sans gêner le défilement vertical.
+- Garder des cibles d’au moins 44 px, autoriser le retour à la ligne et réserver les dimensions des images. Conserver les sources adaptatives et le chargement différé. Réutiliser le décor déjà disponible si son chargement peut rester différé. Les planches de conception ne doivent jamais être chargées par l’accueil.
+
+### Commits atomiques envisagés, sous réserve de validation
+
+| Ordre | Commit envisagé | Vérification prévue |
+| --- | --- | --- |
+| 1 | `feat: structure project cards and resources` | Contenu confirmé, liens facultatifs, ancres existantes et lecture sans JavaScript. |
+| 2 | `feat: style responsive match cards` | Fidélité à la maquette choisie, contrastes, focus, textes longs, images et zoom. |
+| 3 | `feat: add accessible project carousel` | Souris, clavier, focus, annonce du compteur et bornes de la sélection. |
+| 4 | `feat: filter the project carousel by category` | Combinaisons filtre et navigation, conservation du projet, zéro ou un résultat. |
+| 5 | `feat: support touch navigation between projects` | Balayage, défilement vertical, annulation et activation des liens. |
+| 6 | `docs: record project section validation` | Contrôles sur 320 à 1 920 px, régressions et médianes de trois essais Lighthouse mobiles avant et après intégration. |
+
+### Contrôles réalisés et points ouverts
+
+Lecture du dépôt et de sa configuration Git, inspection des trois planches aux deux formats et vérification de leurs dimensions et de leur enregistrement. Aucun code applicatif généré ou modifié. Les maquettes ne sont pas interactives. Aucun test de carrousel, d’accessibilité ou de performance effectué à cette étape. Les derniers résultats 99/100 en performance, 100 dans les trois autres catégories, LCP 2,1 s et CLS nul concernent la carte Vent avant l’ajout des TP par technologie. Répéter la référence avant intégration.
+
+À confirmer par Andy avant toute réalisation, la direction retenue, les projets et leur ordre, les catégories et statuts, les descriptions, les technologies réellement utilisées, les difficultés rencontrées, les illustrations disponibles et les liens publics éventuels. Pour le portfolio, confirmer « Web », « En cours » et la visibilité souhaitée du dépôt.
