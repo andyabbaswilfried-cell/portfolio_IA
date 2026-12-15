@@ -143,7 +143,7 @@
 
 .points strong { font-size: 1.35em; font-weight: inherit; }
 .gp { color: #ffdf71; }
-.tp { color: #a7ff86; }
+.tp, .tech-tp { color: #a7ff86; }
 
 /* La plus grande des deux réserves sert de référence aux deux barres. */
 .gp::after, .tp::before {
@@ -273,7 +273,23 @@
 .skills summary:focus-visible { outline-color: white; }
 .skills details p { padding: .9rem 1rem 1rem; line-height: 1.6; }
 
-.tech-name { font: italic 900 clamp(1.25rem, 2.1vw, 2rem)/1.2 var(--display-font); }
+.tech-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25em .5em;
+  font: italic 900 clamp(1.25rem, 2.1vw, 2rem)/1.2 var(--display-font);
+}
+
+.tech-tp {
+  padding: .12em .5em;
+  border: 1px solid currentColor;
+  border-radius: .5em .15em;
+  background: var(--navy);
+  font-size: clamp(.875rem, 1.25vw, 1.1rem);
+  white-space: nowrap;
+}
+
 .level {
   font: italic 900 clamp(1rem, 1.45vw, 1.35rem)/1.2 var(--display-font);
   font-variant-numeric: tabular-nums;
@@ -310,6 +326,10 @@
   .skills summary::before { width: 1.6rem; grid-row: 1; }
   .skills summary::after { grid-row: 1; margin-left: .35rem; }
   .health-bar { grid-column: 1 / -1; }
+}
+
+@media (max-width: 30rem) {
+  .tech-name { flex-direction: column; align-items: start; }
 }
 
 @media (max-width: 24rem) {

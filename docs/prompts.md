@@ -957,3 +957,19 @@ Les trois navigations mobiles ont sélectionné l’équipe 1 056 px et le maill
 ### Traçabilité
 
 L’audit 3.5 est conservé dans `430718c`. Le comparatif des sept correctifs figure dans `72ac675`. La carte Vent et ses tests sont regroupés dans `304cf31`. La comparaison Git depuis la référence confirme que les neuf WebP ont été ajoutés sans modification des illustrations d’origine. Le contrôle `git diff --check 430718c..304cf31` n’a signalé aucune erreur. Aucun push ni démarrage de l’étape 4.
+
+## Points de technique par technologie · 15 décembre 2026
+
+### Prompt intégral
+
+```text
+Fais tp par technologie genre html mets 20pt  40pt pour js et 30 css
+```
+
+Précision demandée sur la valeur manquante pour Python. Réponse de l’utilisateur, « 30 TP ».
+
+### Décisions et résultats
+
+Le prompt associe des exemples chiffrés à chaque technologie. Dans `index.html`, chaque résumé affiche un badge de points de technique à côté du nom. HTML reçoit 20 TP, CSS 30 TP, JavaScript 40 TP et Python 30 TP. Les PV restent indépendants et les 40 TP de la carte Vent sont conservés. Dans `css/profile.css`, les badges reprennent le vert de la carte et passent sous le nom jusqu’à 30 rem pour dégager la note et le chevron. Aucun script supplémentaire.
+
+Dans Chrome, contrôle visuel à 320, 390 et 1 440 px. Les quatre intitulés accessibles contiennent le nom, les TP et les PV. Test local à 21 largeurs de 320 à 1 920 px, volets ouverts et fermés, avec et sans scripts. Les 84 configurations passent sans débordement horizontal ni collision nom/note détectés. Les valeurs des TP, les PV et le remplissage des jauges avec scripts sont conformes. Aucun nouvel audit Lighthouse pour cet ajout.
