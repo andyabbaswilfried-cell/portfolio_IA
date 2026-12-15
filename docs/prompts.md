@@ -892,3 +892,30 @@ Deux polygones identiques risquaient de diverger. Objectif atteint, une définit
 ### m04 · Espace devant le chevron
 
 À 320 px, la grille laissait 6,4 px devant la flèche. Pour viser 12 px sans éloigner les autres colonnes, ajout de 0,35 rem de marge à gauche du seul chevron jusqu’à 35 rem dans `css/profile.css`. Dans Chrome, somme de l’espacement de grille et de la marge calculée avant rotation de la flèche, 12 px à 320, 375, 384, 385, 390 et 560 px, puis 10,4 px à 561 px. Aucun chevauchement nom/note ni dépassement de page dans les onze scénarios, incluant 768, 992, 1 440 px et une copie sans les scripts à 390 px. Gain mesuré de 5,6 px (+87,5 %). La perception de la lisibilité reste subjective.
+
+### Résultats de l’option B
+
+| Correction | Commit | Avant | Après | Gain absolu et relatif |
+| --- | --- | ---: | ---: | --- |
+| M01 · Équipe à 1 056 px | `ecd21ae` | 157 681 o | 110 208 o | 47 473 o · 30,1 % |
+| M02 · Terrain large | `174b18b` | 290 770 o | 215 532 o | 75 238 o · 25,9 % |
+| M03 · Terrain mobile par rapport au WebP large | `bc3dc49` | 215 532 o | 90 494 o | 125 038 o · 58,0 % |
+| m01 · Maillot à 390 px avant évolution de la carte | `06f8afd` | 72 760 o | 23 350 o | 49 410 o · 67,9 % |
+| m02 · Cas de PV réussis | `7167563` | 15/19 | 19/19 | 4 cas · 26,7 % |
+| m03 · Définitions du polygone | `4551d08` | 2 | 1 | 1 définition · 50 % |
+| m04 · Espace à 320 px | `06da817` | 6,4 px | 12 px | 5,6 px · 87,5 % |
+
+Lighthouse 13.6.0 dans Chrome privé, navigation mobile Moto G Power et 4G lente simulées, quatre catégories, même machine et même URL locale. Les trois premiers essais datent du 14 décembre 2026 et les trois suivants du 15 décembre, heures de Paris. Après une interruption de quota, le serveur a redémarré sur le même port avec les mêmes règles de cache et de compression. Nouvelle fenêtre privée, aucune extension visible dans la barre d’outils. La charge système et les extensions éventuellement autorisées en privé ne sont pas contrôlées indépendamment. Les valeurs sont celles affichées par DevTools, arrondies. Les essais de l’audit 3.5 sont exclus de ces médianes.
+
+| Version | Heure | Perf. | Access. | Bonnes pratiques | SEO | FCP (s) | LCP (s) | Blocage (ms) | CLS | Speed Index (s) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Avant | 22 h 49 min 54 | 96 | 100 | 100 | 100 | 1,1 | 2,8 | 0 | 0 | 1,1 |
+| Avant | 22 h 50 min 48 | 96 | 100 | 100 | 100 | 1,1 | 2,8 | 0 | 0 | 1,1 |
+| Avant | 22 h 52 min 14 | 96 | 100 | 100 | 100 | 1,1 | 2,8 | 0 | 0 | 1,1 |
+| Après | 9 h 10 min 40 | 94 | 100 | 100 | 100 | 1,1 | 2,1 | 260 | 0 | 1,1 |
+| Après | 9 h 11 min 21 | 99 | 100 | 100 | 100 | 1,1 | 2,1 | 0 | 0 | 1,1 |
+| Après | 9 h 11 min 39 | 99 | 100 | 100 | 100 | 1,1 | 2,1 | 0 | 0 | 1,1 |
+
+La médiane passe de 96 à 99 (+3 points, +3,1 %). Le LCP médian baisse de 2,8 à 2,1 s (−0,7 s, −25 %). Toutes les autres médianes sont stables. Le premier essai après correction est conservé, avec 260 ms de blocage dont la cause n’a pas été isolée. Les seuils demandés sont atteints en médiane. Le gain de LCP est observé pour l’ensemble des changements, sans attribution à une correction isolée.
+
+Inventaire comparable sur mobile, un exemplaire de chaque fichier, hors en-têtes HTTP. HTML, six CSS, deux scripts, deux SVG, équipe 1 056 px, frappe 768 px, maillot et terrain mobile. La somme passe de 597 406 à 321 029 octets après affichage de la fiche (−276 377, −46,3 %). Sans le terrain différé, le lot optimisé pèse 230 535 octets. Ces sommes décrivent les fichiers sélectionnés et non une capture de trafic. Les requêtes réelles varient selon le cache, la fenêtre et la densité. Les JPEG, PNG et SVG d’origine restent dans Git.
