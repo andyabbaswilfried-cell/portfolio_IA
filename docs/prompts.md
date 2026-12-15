@@ -953,3 +953,7 @@ Même profil mobile Lighthouse que pour l’option B. Cette série reste sépar�
 Médianes identiques à chaque ligne. Les scores, le LCP, le CLS et le temps de blocage restent stables par rapport à la série optimisée. FCP et Speed Index augmentent de 0,1 s (+9,1 % sur les valeurs arrondies). Ces trois essais ne permettent pas d’en établir la cause. Les seuils demandés restent respectés.
 
 Les trois navigations mobiles ont sélectionné l’équipe 1 056 px et le maillot 360 px. Le lot comparable avec terrain pèse 294 855 octets, soit 302 551 octets de moins que la référence (−50,6 %). Le HTML et le CSS supplémentaires représentent 2 496 octets par rapport à l’option B, compensés dans cette simulation par le maillot plus petit (−28 670 octets). Aucun essai sur appareil physique, autre navigateur, lecteur d’écran ou hébergement de production. Aucun autre prompt correctif reçu.
+
+### Traçabilité
+
+L’audit 3.5 est conservé dans `430718c`. Le comparatif des sept correctifs figure dans `72ac675`. La carte Vent et ses tests sont regroupés dans `304cf31`. La comparaison Git depuis la référence confirme que les neuf WebP ont été ajoutés sans modification des illustrations d’origine. Le contrôle `git diff --check 430718c..304cf31` n’a signalé aucune erreur. Aucun push ni démarrage de l’étape 4.
